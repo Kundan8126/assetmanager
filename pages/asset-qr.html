@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('ams.sidebar.collapsed') === '1') {
+                    document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    <title>Asset QR Code List | Asset Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css?v=639105379474343478">
+    
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div>
+            <h1>AMS</h1>
+            <p>Asset Management System</p>
+        </div>
+    </div>
+    <ul class="sidebar-menu">
+        <li class="menu-item"><a href="../index.html" class="menu-link"><i class="fa-solid fa-gauge-high"></i><span class="menu-text">Dashboard</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-register.html" class="menu-link"><i class="fa-solid fa-box-archive"></i><span class="menu-text">Asset Register</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-qr.html" class="menu-link"><i class="fa-solid fa-qrcode"></i><span class="menu-text">Asset QR</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-movement.html" class="menu-link"><i class="fa-solid fa-truck-fast"></i><span class="menu-text">Asset Movement</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-verification.html" class="menu-link"><i class="fa-solid fa-clipboard-check"></i><span class="menu-text">Asset Verification</span></a></li>
+        <li class="menu-item"><a href="../pages/depreciation.html" class="menu-link"><i class="fa-solid fa-calculator"></i><span class="menu-text">Depreciation Entry</span></a></li>
+        <li class="menu-item"><a href="../pages/unregister-assets.html" class="menu-link"><i class="fa-solid fa-circle-question"></i><span class="menu-text">Unregistered Assets</span></a></li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-database"></i><span class="menu-text">Master Data</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/master-data/user.html">Users</a></li>
+                <li><a href="../pages/master-data/vendor.html">Vendors</a></li>
+                <li><a href="../pages/master-data/location.html">Locations</a></li>
+                <li><a href="../pages/master-data/ownership.html">Ownerships</a></li>
+                <li><a href="../pages/master-data/custodian.html">Custodians</a></li>
+                <li><a href="../pages/master-data/tax-block.html">Tax Blocks</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-chart-bar"></i><span class="menu-text">Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/reports/fixed-asset-register.html">Fixed Asset Register</a></li>
+                <li><a href="../pages/reports/depreciation-summary.html">Depreciation Summary</a></li>
+                <li><a href="../pages/reports/depreciation-run-detail.html">Depreciation Run Detail</a></li>
+                <li><a href="../pages/reports/asset-movement-history.html">Asset Movement History</a></li>
+                <li><a href="../pages/reports/asset-verification-summary.html">Asset Verification Summary</a></li>
+                <li><a href="../pages/reports/unregistered-asset-report.html">Unregistered Asset Report</a></li>
+                <li><a href="../pages/reports/asset-by-location.html">Asset by Location</a></li>
+                <li><a href="../pages/reports/asset-by-custodian.html">Asset by Custodian</a></li>
+                <li><a href="../pages/reports/asset-by-vendor.html">Asset by Vendor</a></li>
+                <li><a href="../pages/reports/depreciation-run-due.html">Depreciation Run Due</a></li>
+                <li><a href="../pages/reports/verification-drive-due.html">Verification Drive Due</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-clock-rotate-left"></i><span class="menu-text">Audit Trail Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/audit-trail/asset-register-audit.html">Asset Register Audit</a></li>
+                <li><a href="../pages/audit-trail/asset-attachments-audit.html">Asset Attachments Audit</a></li>
+                <li><a href="../pages/audit-trail/asset-movements-audit.html">Asset Movements Audit</a></li>
+                <li><a href="../pages/audit-trail/depreciation-runs-audit.html">Depreciation Runs Audit</a></li>
+                <li><a href="../pages/audit-trail/depreciation-entries-audit.html">Depreciation Entries Audit</a></li>
+                <li><a href="../pages/audit-trail/verification-drive-audit.html">Verification Drive Audit</a></li>
+                <li><a href="../pages/audit-trail/verification-lines-audit.html">Verification Lines Audit</a></li>
+                <li><a href="../pages/audit-trail/unregistered-reports-audit.html">Unregistered Reports Audit</a></li>
+                <li><a href="../pages/audit-trail/unregistered-report-attachments-audit.html">Unregistered Report Attachments Audit</a></li>
+            </ul>
+        </li>
+    </ul>
+</aside>
+<main class="main-content">
+<header class="header">
+    <div class="header-left">
+        <button class="toggle-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="header-title">Asset Management System</div>
+    </div>
+    <div class="header-right">
+        <span>Welcome, <b id="headerUserName">User</b></span>
+        <a href="#" class="logout-btn" onclick="handleLogout(event)" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a>
+    </div>
+</header>
+<div class="page-container">
+        <div class="page-header">
+            <div class="page-title">
+                <h2>Asset QR Code List</h2>
+            </div>
+            <div class="flex gap-2">
+                <button class="btn btn-outline" id="downloadSelectedBtn" onclick="downloadQrExport(true)">Download Selected QR</button>
+                <button class="btn btn-primary" onclick="downloadQrExport(false)">Download All Filtered QR</button>
+            </div>
+        </div>
+
+        <div class="search-panel">
+            <div class="search-header">
+                <div class="search-title">Search Panel</div>
+            </div>
+            <div class="search-panel-form">
+                <div class="form-grid form-grid-5" style="align-items: end;">
+                    <div class="form-group">
+                        <label>Asset Code / Search</label>
+                        <input type="text" class="form-control" id="qrSearch" placeholder="asset code / name...">
+                    </div>
+                    <div class="form-group field-compact">
+                        <label>Location</label>
+                        <select class="form-control" id="qrLocation">
+                            <option value="">All Locations</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Asset Type</label>
+                        <select class="form-control" id="qrAssetType">
+                            <option value="">All Asset Types</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Asset Group</label>
+                        <select class="form-control" id="qrAssetGroup">
+                            <option value="">All Asset Groups</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select class="form-control" id="qrStatus">
+                            <option value="">All Statuses</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="search-panel-footer">
+                    <button class="btn btn-outline" onclick="loadQrAssets()">Search</button>
+                    <button class="btn btn-outline" onclick="clearQrFilters()">Clear</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 40px;"><input type="checkbox" id="selectAllQr"></th>
+                        <th>Asset Code</th>
+                        <th>Asset Name</th>
+                        <th>Location</th>
+                        <th>Type</th>
+                        <th>Group</th>
+                        <th>QR Size</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="qrTableBody"></tbody>
+            </table>
+            <div class="empty-state" id="qrEmptyState">Click Search to load data.</div>
+            <div class="empty-state empty-state-small" id="qrSummary" style="text-align: left; border-top: 1px solid var(--border);">
+                Use filters and click Search to load data.
+            </div>
+        </div>
+    </div>
+</main>
+<script src="../js/api.js?v=639105410856114961"></script>
+<script src="../js/ams-crud.js?v=639104652767176154"></script>
+<script src="../js/app.js?v=639105411013455036"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+let currentPage = 1;
+let pageSize = 10;
+let qrPager;
+
+function getQrParams() {
+    return {
+        Search: document.getElementById('qrSearch')?.value || '',
+        LocationId: amsQueryFilterValue('qrLocation'),
+        AssetTypeId: amsQueryFilterValue('qrAssetType'),
+        AssetGroupId: amsQueryFilterValue('qrAssetGroup'),
+        StatusId: amsQueryFilterValue('qrStatus'),
+        Page: currentPage,
+        PageSize: pageSize
+    };
+}
+
+function getSelectedQrIds() {
+    return Array.from(document.querySelectorAll('.qr-row-check:checked'))
+        .map((input) => input.value)
+        .filter(Boolean);
+}
+
+function cmToPixels(cm) {
+    const parsed = Number(cm || 1);
+    const safeCm = Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+    return Math.max(128, Math.round(safeCm * 118));
+}
+
+function getQrStatus(row) {
+    return String(row.Status || row.StatusName || '-').trim() || '-';
+}
+
+function buildQrValue(row) {
+    return [
+        `Asset Code=${String(row.AssetCode || '-').trim() || '-'}`,
+        `Asset Name=${String(row.AssetName || '-').trim() || '-'}`,
+        `Location=${String(row.LocationName || '-').trim() || '-'}`,
+        `Status=${getQrStatus(row)}`,
+        `Type=${String(row.AssetType || '-').trim() || '-'}`,
+        `Group=${String(row.AssetGroup || '-').trim() || '-'}`
+    ].join('; ');
+}
+
+function buildQrSvgMarkup(row) {
+    if (typeof qrcode !== 'function') {
+        throw new Error('QR generator library is unavailable.');
+    }
+
+    const qrValue = buildQrValue(row);
+    if (!qrValue) {
+        throw new Error('QR value is missing for this asset.');
+    }
+
+    const qr = qrcode(0, 'M');
+    qr.addData(qrValue);
+    qr.make();
+
+    const sizePx = cmToPixels(row.QRCodeSize || 1);
+    return qr.createSvgTag({
+        scalable: true,
+        margin: 1,
+        cellSize: Math.max(2, Math.floor(sizePx / qr.getModuleCount()))
+    });
+}
+
+function buildSvgTextLines(value, maxCharsPerLine, maxLines, startX, startY, lineHeight, fontSize, fontWeight) {
+    const words = String(value || '').trim().split(/\s+/).filter(Boolean);
+    if (!words.length) {
+        return '';
+    }
+
+    const lines = [];
+    let current = '';
+    let hasOverflow = false;
+
+    words.forEach((word) => {
+        const next = current ? `${current} ${word}` : word;
+        if (next.length <= maxCharsPerLine || !current) {
+            current = next;
+            return;
+        }
+        if (lines.length < maxLines - 1) {
+            lines.push(current);
+            current = word;
+            return;
+        }
+        hasOverflow = true;
+        current = `${current} ${word}`;
+    });
+
+    if (current) {
+        lines.push(current);
+    }
+
+    return lines.slice(0, maxLines).map((line, index) => {
+        const finalLine = index === maxLines - 1 && hasOverflow && line.length > maxCharsPerLine
+            ? `${line.slice(0, Math.max(0, maxCharsPerLine - 3)).trim()}...`
+            : line;
+        return `<text x="${startX}" y="${startY + (index * lineHeight)}" font-family="Inter, Arial, sans-serif" font-size="${fontSize}" font-weight="${fontWeight}" fill="#111111">${escapeHtml(finalLine)}</text>`;
+    }).join('');
+}
+
+function sanitizeFileName(value) {
+    return String(value || 'qr-export').replace(/[<>:"/\\|?*\x00-\x1F]+/g, '-').replace(/\s+/g, '-');
+}
+
+function downloadBlob(filename, content, type) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+}
+
+function wait(ms) {
+    return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+function buildPngFileName(row, fallbackName) {
+    return `${sanitizeFileName(row.AssetCode || row.AssetName || fallbackName || 'asset-qr')}-qr.png`;
+}
+
+async function svgToPngBlob(svgMarkup, width, height) {
+    const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+    const svgUrl = URL.createObjectURL(svgBlob);
+
+    try {
+        const image = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error('Unable to render QR image.'));
+            img.src = svgUrl;
+        });
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+
+        const context = canvas.getContext('2d');
+        if (!context) {
+            throw new Error('Canvas rendering is unavailable in this browser.');
+        }
+
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, width, height);
+        context.drawImage(image, 0, 0, width, height);
+
+        return await new Promise((resolve, reject) => {
+            canvas.toBlob((blob) => {
+                if (blob) {
+                    resolve(blob);
+                    return;
+                }
+                reject(new Error('Unable to create PNG file.'));
+            }, 'image/png');
+        });
+    } finally {
+        URL.revokeObjectURL(svgUrl);
+    }
+}
+
+async function downloadPngFromSvg(filename, svgMarkup, width, height) {
+    const pngBlob = await svgToPngBlob(svgMarkup, width, height);
+    const url = URL.createObjectURL(pngBlob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function buildSingleQrSvgDocument(row) {
+    const qrMarkup = buildQrSvgMarkup(row).replace('<svg', '<svg x="72" y="168" width="280" height="280"');
+    const assetCode = escapeHtml(row.AssetCode || '');
+    const assetNameMarkup = buildSvgTextLines(row.AssetName || '-', 24, 2, 530, 160, 72, 62, 500);
+    const locationName = escapeHtml(row.LocationName || '-');
+
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+    <rect width="1200" height="600" fill="#ffffff"/>
+    ${qrMarkup}
+    ${assetNameMarkup}
+    <line x1="530" y1="228" x2="1120" y2="228" stroke="#111111" stroke-width="6"/>
+    <text x="530" y="310" font-family="Inter, Arial, sans-serif" font-size="76" font-weight="800" fill="#111111">${assetCode}</text>
+    <line x1="530" y1="346" x2="1120" y2="346" stroke="#111111" stroke-width="6"/>
+    <text x="530" y="404" font-family="Inter, Arial, sans-serif" font-size="34" font-style="italic" fill="#2f2f2f">${locationName}</text>
+</svg>`;
+}
+
+async function fetchQrExportRows(selectedIdsCsv) {
+    const res = await AMS_API.post('api/assets/qr-export', {
+        ...getQrParams(),
+        SelectedAssetIdsCsv: selectedIdsCsv || ''
+    });
+    return amsGetRows(res);
+}
+
+function updateQrSelectionState() {
+    const selected = getSelectedQrIds();
+    document.getElementById('downloadSelectedBtn').disabled = selected.length === 0;
+}
+
+async function loadQrLookups() {
+    await Promise.all([
+        AMS_API.get('api/lookups/locations-dropdown', { IncludeHeader: 1, HeaderVal: 'All Locations' }).then((res) => {
+            amsPopulateOptions('qrLocation', res.data || [], 'Id', 'Val', 'All Locations');
+        }),
+        amsLoadLookup('qrAssetType', AMS_LOOKUPS.ASSET_TYPE, { uiMode: 2, headerText: 'All Asset Types' }),
+        amsLoadLookup('qrStatus', AMS_LOOKUPS.ASSET_STATUS, { uiMode: 2, headerText: 'All Statuses' }),
+        amsLoadEntity('qrAssetGroup', 5, { includeHeader: 1, headerVal: 'All Asset Groups' })
+    ]);
+}
+
+async function loadQrAssets() {
+    const tbody = document.getElementById('qrTableBody');
+    const emptyState = document.getElementById('qrEmptyState');
+
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:24px;"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</td></tr>';
+    emptyState.style.display = 'none';
+    qrPager?.setLoading('Loading QR assets...');
+
+    try {
+        const res = await AMS_API.get('api/assets/qr', getQrParams());
+        const rows = amsGetRows(res);
+
+        if (!rows.length) {
+            tbody.innerHTML = '';
+            emptyState.style.display = 'block';
+            emptyState.textContent = 'No QR assets found.';
+            qrPager?.update({ page: currentPage, pageSize, totalCount: 0, loadedCount: 0 });
+            document.getElementById('selectAllQr').checked = false;
+            updateQrSelectionState();
+            return;
+        }
+
+        tbody.innerHTML = rows.map((row) => `<tr>
+            <td><input type="checkbox" class="qr-row-check" value="${escapeHtml(String(row.AssetId || ''))}" onchange="updateQrSelectionState()"></td>
+            <td>${escapeHtml(row.AssetCode || '')}</td>
+            <td>${escapeHtml(row.AssetName || '')}</td>
+            <td>${escapeHtml(row.LocationName || '-')}</td>
+            <td>${escapeHtml(row.AssetType || '-')}</td>
+            <td>${escapeHtml(row.AssetGroup || '-')}</td>
+            <td>${escapeHtml(String(row.QRCodeSize || 1))} cm</td>
+            <td><button class="btn btn-outline btn-sm" type="button" onclick="downloadSingleQr(${Number(row.AssetId || 0)})"><i class="fa-solid fa-qrcode"></i></button></td>
+        </tr>`).join('');
+
+        qrPager?.update({ page: currentPage, pageSize, totalCount: amsGetTotalCount(res, rows), loadedCount: rows.length });
+        emptyState.style.display = 'none';
+        document.getElementById('selectAllQr').checked = false;
+        updateQrSelectionState();
+    } catch (error) {
+        tbody.innerHTML = '';
+        emptyState.style.display = 'block';
+        emptyState.textContent = error.message || 'Unable to load QR assets.';
+        qrPager?.update({ page: currentPage, pageSize, totalCount: 0, loadedCount: 0, message: error.message || 'Unable to load QR assets.' });
+    }
+}
+
+async function downloadQrExport(onlySelected) {
+    const selectedIds = getSelectedQrIds();
+    if (onlySelected && !selectedIds.length) {
+        showToast('Select at least one asset first.', 'warning');
+        return;
+    }
+
+    try {
+        const rows = await fetchQrExportRows(onlySelected ? selectedIds.join(',') : '');
+        if (!rows.length) {
+            showToast('No QR records found for export.', 'error');
+            return;
+        }
+
+        for (let index = 0; index < rows.length; index += 1) {
+            const row = rows[index];
+            const svg = buildSingleQrSvgDocument(row);
+            await downloadPngFromSvg(buildPngFileName(row, `asset-${row.AssetId || index + 1}`), svg, 1200, 600);
+            if (index < rows.length - 1) {
+                await wait(180);
+            }
+        }
+
+        showToast(`${rows.length} QR PNG file(s) downloaded.`);
+    } catch (error) {
+        showToast(error.message || 'Unable to export QR.', 'error');
+    }
+}
+
+async function downloadSingleQr(assetId) {
+    const rowCheck = document.querySelector(`.qr-row-check[value="${assetId}"]`);
+    if (rowCheck) {
+        rowCheck.checked = true;
+        updateQrSelectionState();
+    }
+
+    try {
+        const rows = await fetchQrExportRows(String(assetId));
+        const row = rows[0];
+        if (!row) {
+            showToast('No QR record found for this asset.', 'error');
+            return;
+        }
+
+        const svg = buildSingleQrSvgDocument(row);
+        const fileName = buildPngFileName(row, `asset-${assetId}`);
+        await downloadPngFromSvg(fileName, svg, 1200, 600);
+        showToast(`QR PNG downloaded for ${row.AssetCode || `asset ${assetId}`}.`);
+    } catch (error) {
+        showToast(error.message || 'Unable to export QR.', 'error');
+    }
+}
+
+function clearQrFilters() {
+    document.getElementById('qrSearch').value = '';
+    ['qrLocation', 'qrAssetType', 'qrAssetGroup', 'qrStatus'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.selectedIndex = 0;
+    });
+    currentPage = 1;
+    loadQrAssets();
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    qrPager = amsCreatePagination({
+        container: document.getElementById('qrSummary'),
+        pageSize,
+        initialMessage: 'Use filters and click Search to load data.',
+        onChange: ({ page, pageSize: newPageSize }) => {
+            currentPage = page;
+            pageSize = newPageSize;
+            loadQrAssets();
+        }
+    });
+    await loadQrLookups();
+    document.getElementById('selectAllQr').addEventListener('change', (event) => {
+        document.querySelectorAll('.qr-row-check').forEach((input) => {
+            input.checked = event.target.checked;
+        });
+        updateQrSelectionState();
+    });
+    await loadQrAssets();
+});
+</script>
+</body>
+</html>

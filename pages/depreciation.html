@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('ams.sidebar.collapsed') === '1') {
+                    document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    <title>Depreciation Runs | Asset Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css?v=639105379474343478">
+    
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div>
+            <h1>AMS</h1>
+            <p>Asset Management System</p>
+        </div>
+    </div>
+    <ul class="sidebar-menu">
+        <li class="menu-item"><a href="../index.html" class="menu-link"><i class="fa-solid fa-gauge-high"></i><span class="menu-text">Dashboard</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-register.html" class="menu-link"><i class="fa-solid fa-box-archive"></i><span class="menu-text">Asset Register</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-qr.html" class="menu-link"><i class="fa-solid fa-qrcode"></i><span class="menu-text">Asset QR</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-movement.html" class="menu-link"><i class="fa-solid fa-truck-fast"></i><span class="menu-text">Asset Movement</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-verification.html" class="menu-link"><i class="fa-solid fa-clipboard-check"></i><span class="menu-text">Asset Verification</span></a></li>
+        <li class="menu-item"><a href="../pages/depreciation.html" class="menu-link"><i class="fa-solid fa-calculator"></i><span class="menu-text">Depreciation Entry</span></a></li>
+        <li class="menu-item"><a href="../pages/unregister-assets.html" class="menu-link"><i class="fa-solid fa-circle-question"></i><span class="menu-text">Unregistered Assets</span></a></li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-database"></i><span class="menu-text">Master Data</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/master-data/user.html">Users</a></li>
+                <li><a href="../pages/master-data/vendor.html">Vendors</a></li>
+                <li><a href="../pages/master-data/location.html">Locations</a></li>
+                <li><a href="../pages/master-data/ownership.html">Ownerships</a></li>
+                <li><a href="../pages/master-data/custodian.html">Custodians</a></li>
+                <li><a href="../pages/master-data/tax-block.html">Tax Blocks</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-chart-bar"></i><span class="menu-text">Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/reports/fixed-asset-register.html">Fixed Asset Register</a></li>
+                <li><a href="../pages/reports/depreciation-summary.html">Depreciation Summary</a></li>
+                <li><a href="../pages/reports/depreciation-run-detail.html">Depreciation Run Detail</a></li>
+                <li><a href="../pages/reports/asset-movement-history.html">Asset Movement History</a></li>
+                <li><a href="../pages/reports/asset-verification-summary.html">Asset Verification Summary</a></li>
+                <li><a href="../pages/reports/unregistered-asset-report.html">Unregistered Asset Report</a></li>
+                <li><a href="../pages/reports/asset-by-location.html">Asset by Location</a></li>
+                <li><a href="../pages/reports/asset-by-custodian.html">Asset by Custodian</a></li>
+                <li><a href="../pages/reports/asset-by-vendor.html">Asset by Vendor</a></li>
+                <li><a href="../pages/reports/depreciation-run-due.html">Depreciation Run Due</a></li>
+                <li><a href="../pages/reports/verification-drive-due.html">Verification Drive Due</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-clock-rotate-left"></i><span class="menu-text">Audit Trail Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/audit-trail/asset-register-audit.html">Asset Register Audit</a></li>
+                <li><a href="../pages/audit-trail/asset-attachments-audit.html">Asset Attachments Audit</a></li>
+                <li><a href="../pages/audit-trail/asset-movements-audit.html">Asset Movements Audit</a></li>
+                <li><a href="../pages/audit-trail/depreciation-runs-audit.html">Depreciation Runs Audit</a></li>
+                <li><a href="../pages/audit-trail/depreciation-entries-audit.html">Depreciation Entries Audit</a></li>
+                <li><a href="../pages/audit-trail/verification-drive-audit.html">Verification Drive Audit</a></li>
+                <li><a href="../pages/audit-trail/verification-lines-audit.html">Verification Lines Audit</a></li>
+                <li><a href="../pages/audit-trail/unregistered-reports-audit.html">Unregistered Reports Audit</a></li>
+                <li><a href="../pages/audit-trail/unregistered-report-attachments-audit.html">Unregistered Report Attachments Audit</a></li>
+            </ul>
+        </li>
+    </ul>
+</aside>
+<main class="main-content">
+<header class="header">
+    <div class="header-left">
+        <button class="toggle-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="header-title">Asset Management System</div>
+    </div>
+    <div class="header-right">
+        <span>Welcome, <b id="headerUserName">User</b></span>
+        <a href="#" class="logout-btn" onclick="handleLogout(event)" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a>
+    </div>
+</header>
+<div class="page-container">
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Depreciation Runs</h2>
+                </div>
+                <button class="btn btn-primary" onclick="window.location.href='add-depreciation-run.html'">Add Run</button>
+            </div>
+
+            <!-- Search Panel -->
+            <div class="search-panel">
+                <div class="search-header">
+                    <div class="search-title">Search Panel</div>
+                </div>
+                <div class="search-panel-form">
+                    <div class="form-grid form-grid-5" style="align-items: end;">
+                        <div class="form-group">
+                            <label>Search</label>
+                            <input type="text" class="form-control" id="searchText" placeholder="RunId / Book / User">
+                        </div>
+                        <div class="form-group">
+                            <label>Book</label>
+                            <select class="form-control" id="bookFilter">
+                                <option value="">All</option>
+                                <option value="BOOKS">BOOKS</option>
+                                <option value="TAX">TAX</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>FY</label>
+                            <input type="text" class="form-control" id="fyFilter">
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select class="form-control" id="statusFilter">
+                                <option value="">All</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>From</label>
+                            <input type="date" class="form-control" id="fromDate">
+                        </div>
+                        <div class="form-group field-compact">
+                            <label>To</label>
+                            <input type="date" class="form-control" id="toDate">
+                        </div>
+                    </div>
+                    <div class="search-panel-footer">
+                        <button class="btn btn-outline" onclick="loadRuns()">Search</button>
+                        <button class="btn btn-outline" onclick="clearFilters()">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>RunId</th>
+                            <th>Book</th>
+                            <th>FY</th>
+                            <th>Period</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Lines</th>
+                            <th>Total Dep.</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="runsTableBody"></tbody>
+                </table>
+                <div class="empty-state" id="runsEmptyState">
+                    Click Search to load data.
+                </div>
+                
+                <div class="pagination">
+                    <div class="pagination-controls">
+                        <span id="runsPaginationInfo" style="font-size: 14px; color: var(--text-muted);">Loading runs...</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+</main>
+<script src="../js/api.js?v=639105410856114961"></script>
+<script src="../js/ams-crud.js?v=639104652767176154"></script>
+<script src="../js/app.js?v=639105411013455036"></script>
+<script>
+let currentPage = 1;
+let pageSize = 10;
+let runsPager;
+
+async function loadRunLookups() {
+    await amsLoadLookup('statusFilter', AMS_LOOKUPS.DEPRECIATION_RUN_STATUS, { uiMode: 2, headerText: 'All' });
+}
+
+async function loadRuns() {
+    const params = {
+        Search: document.getElementById('searchText').value || '',
+        BookCode: document.getElementById('bookFilter').value || '',
+        FinancialYear: document.getElementById('fyFilter').value || '',
+        Status: amsQueryFilterValue('statusFilter'),
+        FromDate: document.getElementById('fromDate').value || '',
+        ToDate: document.getElementById('toDate').value || '',
+        Page: currentPage,
+        PageSize: pageSize
+    };
+    runsPager?.setLoading('Loading runs...');
+    const res = await AMS_API.get('api/?module=depreciation&action=list', params);
+    const rows = amsGetRows(res);
+    const tbody = document.getElementById('runsTableBody');
+    const emptyState = document.getElementById('runsEmptyState');
+    if (!rows.length) {
+        tbody.innerHTML = '';
+        emptyState.style.display = 'block';
+        emptyState.textContent = 'No depreciation runs found.';
+        runsPager?.update({ page: currentPage, pageSize, totalCount: 0, loadedCount: 0 });
+        return;
+    }
+
+    emptyState.style.display = 'none';
+    tbody.innerHTML = rows.map((row) => `<tr>
+        <td>${escapeHtml(row.RunId || '')}</td>
+        <td>${escapeHtml(row.BookCode || '-')}</td>
+        <td>${escapeHtml(row.FinancialYear || '-')}</td>
+        <td>${escapeHtml(`${formatDate(row.PeriodStart)} - ${formatDate(row.PeriodEnd)}`)}</td>
+        <td>${escapeHtml(row.RunTypeName || row.RunTypeText || row.RunType || '-')}</td>
+        <td>${escapeHtml(row.StatusName || row.StatusText || row.Status || '-')}</td>
+        <td>${escapeHtml(row.LineCount || '0')}</td>
+        <td>${escapeHtml(formatCurrency(row.TotalDepreciation || 0))}</td>
+        <td><a href="add-depreciation-run.html?id=${row.RunId}" class="btn btn-outline btn-sm">Edit</a></td>
+    </tr>`).join('');
+    runsPager?.update({ page: currentPage, pageSize, totalCount: amsGetTotalCount(res, rows), loadedCount: rows.length });
+}
+
+function clearFilters() {
+    ['searchText', 'fyFilter', 'fromDate', 'toDate'].forEach((id) => { document.getElementById(id).value = ''; });
+    ['bookFilter', 'statusFilter'].forEach((id) => { document.getElementById(id).selectedIndex = 0; });
+    currentPage = 1;
+    loadRuns();
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    runsPager = amsCreatePagination({
+        container: document.querySelector('.pagination'),
+        pageSize,
+        initialMessage: 'Use filters and click Search to load data.',
+        onChange: ({ page, pageSize: newPageSize }) => {
+            currentPage = page;
+            pageSize = newPageSize;
+            loadRuns();
+        }
+    });
+    await loadRunLookups();
+    await loadRuns();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('ams.sidebar.collapsed') === '1') {
+                    document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    <title>Dashboard | Asset Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css?v=639105379474343478">
+    
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div>
+            <h1>AMS</h1>
+            <p>Asset Management System</p>
+        </div>
+    </div>
+    <ul class="sidebar-menu">
+        <li class="menu-item"><a href="./index.html" class="menu-link"><i class="fa-solid fa-gauge-high"></i><span class="menu-text">Dashboard</span></a></li>
+        <li class="menu-item"><a href="./pages/asset-register.html" class="menu-link"><i class="fa-solid fa-box-archive"></i><span class="menu-text">Asset Register</span></a></li>
+        <li class="menu-item"><a href="./pages/asset-qr.html" class="menu-link"><i class="fa-solid fa-qrcode"></i><span class="menu-text">Asset QR</span></a></li>
+        <li class="menu-item"><a href="./pages/asset-movement.html" class="menu-link"><i class="fa-solid fa-truck-fast"></i><span class="menu-text">Asset Movement</span></a></li>
+        <li class="menu-item"><a href="./pages/asset-verification.html" class="menu-link"><i class="fa-solid fa-clipboard-check"></i><span class="menu-text">Asset Verification</span></a></li>
+        <li class="menu-item"><a href="./pages/depreciation.html" class="menu-link"><i class="fa-solid fa-calculator"></i><span class="menu-text">Depreciation Entry</span></a></li>
+        <li class="menu-item"><a href="./pages/unregister-assets.html" class="menu-link"><i class="fa-solid fa-circle-question"></i><span class="menu-text">Unregistered Assets</span></a></li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-database"></i><span class="menu-text">Master Data</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="./pages/master-data/user.html">Users</a></li>
+                <li><a href="./pages/master-data/vendor.html">Vendors</a></li>
+                <li><a href="./pages/master-data/location.html">Locations</a></li>
+                <li><a href="./pages/master-data/ownership.html">Ownerships</a></li>
+                <li><a href="./pages/master-data/custodian.html">Custodians</a></li>
+                <li><a href="./pages/master-data/tax-block.html">Tax Blocks</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-chart-bar"></i><span class="menu-text">Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="./pages/reports/fixed-asset-register.html">Fixed Asset Register</a></li>
+                <li><a href="./pages/reports/depreciation-summary.html">Depreciation Summary</a></li>
+                <li><a href="./pages/reports/depreciation-run-detail.html">Depreciation Run Detail</a></li>
+                <li><a href="./pages/reports/asset-movement-history.html">Asset Movement History</a></li>
+                <li><a href="./pages/reports/asset-verification-summary.html">Asset Verification Summary</a></li>
+                <li><a href="./pages/reports/unregistered-asset-report.html">Unregistered Asset Report</a></li>
+                <li><a href="./pages/reports/asset-by-location.html">Asset by Location</a></li>
+                <li><a href="./pages/reports/asset-by-custodian.html">Asset by Custodian</a></li>
+                <li><a href="./pages/reports/asset-by-vendor.html">Asset by Vendor</a></li>
+                <li><a href="./pages/reports/depreciation-run-due.html">Depreciation Run Due</a></li>
+                <li><a href="./pages/reports/verification-drive-due.html">Verification Drive Due</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-clock-rotate-left"></i><span class="menu-text">Audit Trail Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="./pages/audit-trail/asset-register-audit.html">Asset Register Audit</a></li>
+                <li><a href="./pages/audit-trail/asset-attachments-audit.html">Asset Attachments Audit</a></li>
+                <li><a href="./pages/audit-trail/asset-movements-audit.html">Asset Movements Audit</a></li>
+                <li><a href="./pages/audit-trail/depreciation-runs-audit.html">Depreciation Runs Audit</a></li>
+                <li><a href="./pages/audit-trail/depreciation-entries-audit.html">Depreciation Entries Audit</a></li>
+                <li><a href="./pages/audit-trail/verification-drive-audit.html">Verification Drive Audit</a></li>
+                <li><a href="./pages/audit-trail/verification-lines-audit.html">Verification Lines Audit</a></li>
+                <li><a href="./pages/audit-trail/unregistered-reports-audit.html">Unregistered Reports Audit</a></li>
+                <li><a href="./pages/audit-trail/unregistered-report-attachments-audit.html">Unregistered Report Attachments Audit</a></li>
+            </ul>
+        </li>
+    </ul>
+</aside>
+<main class="main-content">
+<header class="header">
+    <div class="header-left">
+        <button class="toggle-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="header-title">Asset Management System</div>
+    </div>
+    <div class="header-right">
+        <span>Welcome, <b id="headerUserName">User</b></span>
+        <a href="#" class="logout-btn" onclick="handleLogout(event)" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a>
+    </div>
+</header>
+<div class="page-container">
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Dashboard</h2>
+                    <p>Asset Management Overview</p>
+                </div>
+                <button class="btn btn-outline" onclick="loadDashboard()">Refresh</button>
+            </div>
+
+            <!-- Top Cards row 1 -->
+            <div class="dashboard-grid">
+                <!-- Total Assets -->
+                <div class="card card-accent-primary">
+                    <div class="card-header-icon primary">
+                        <i class="fa-solid fa-box-archive"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-label">Total Assets</div>
+                        <div class="card-value primary" id="totalAssets">--</div>
+                        <div class="card-subtext">Net Value: <span id="totalNetValue">--</span></div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-outline btn-sm" onclick="window.location.href='pages/asset-register.html'">Module</button>
+                        <button class="btn btn-outline btn-sm" onclick="window.location.href='pages/reports/fixed-asset-register.html'">Report</button>
+                        <button class="btn btn-outline btn-sm" onclick="window.location.href='pages/audit-trail/asset-register-audit.html'">Audit</button>
+                    </div>
+                </div>
+
+                <!-- Depreciation Overdue -->
+                <div class="card card-accent-danger">
+                    <div class="card-header-icon danger">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-label">Depreciation Overdue</div>
+                        <div class="card-value danger" id="depOverdue">--</div>
+                        <div class="card-subtext"><span class="badge bg-warning" id="depDueSoon">-- Due Soon</span></div>
+                    </div>
+                </div>
+
+                <!-- Verification Overdue -->
+                <div class="card card-accent-warning">
+                    <div class="card-header-icon warning">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-label">Verification Overdue</div>
+                        <div class="card-value warning" id="verOverdue">--</div>
+                        <div class="card-subtext"><span class="badge bg-warning" id="verDueSoon">-- Due Soon</span></div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card card-accent-success">
+                    <div class="card-header-icon success">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-label">Recent Activity (30D)</div>
+                        <div class="card-value success" style="font-size: 24px;" id="recentRuns">-- <span style="font-size:14px; font-weight:500; color:var(--text-muted)">Runs</span></div>
+                        <div class="card-subtext" style="margin-bottom: 0;"><b id="recentVerifications">--</b> Verifications</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Cards row 2 -->
+            <div class="dashboard-grid">
+                <!-- Unregistered Assets -->
+                <div class="card card-accent-purple">
+                    <div class="card-header-icon purple">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-label">Unregistered Assets</div>
+                        <div class="flex gap-2" style="margin-bottom: 12px; align-items:center;">
+                            <div><span style="font-size: 24px; font-weight:700; color: var(--text-main);" id="unregOpen">--</span> <span style="font-size:13px; color:var(--text-muted);">Open</span></div>
+                            <div style="width: 1px; height: 24px; background: var(--border);"></div>
+                            <div><span style="font-size: 24px; font-weight:700; color: var(--text-main);" id="unregResolved">--</span> <span style="font-size:13px; color:var(--text-muted);">Resolved</span></div>
+                        </div>
+                        <div class="card-subtext"><span id="unregRecent">--</span> reported in last 30 days</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-outline btn-sm" onclick="window.location.href='pages/unregister-assets.html'">Module</button>
+                        <button class="btn btn-outline btn-sm" onclick="window.location.href='pages/reports/unregistered-asset-report.html'">Report</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asset Movements Summary -->
+            <div class="table-container" style="padding: 24px; margin-bottom: 24px;">
+                <div class="flex" style="justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div>
+                        <h3 class="table-title">Asset Movements</h3>
+                        <p style="font-size: 14px; color: var(--text-muted); margin-top:4px;">Movement activity and statistics</p>
+                    </div>
+                    <button class="btn btn-outline" onclick="window.location.href='pages/asset-movement.html'">View All</button>
+                </div>
+                <div class="dashboard-grid" style="margin-bottom: 0;">
+                    <div style="background: #f8fafc; padding: 16px; border-radius: 8px;">
+                        <div class="card-label">LAST 30 DAYS</div>
+                        <div class="card-value" style="font-size: 24px;" id="movLast30">--</div>
+                        <div style="font-size: 13px; color: var(--text-muted);">Total: <span id="movTotal">--</span></div>
+                    </div>
+                    <div style="background: #fffbeb; padding: 16px; border-radius: 8px;">
+                        <div class="card-label">PENDING</div>
+                        <div class="card-value warning" style="font-size: 24px;" id="movPending">--</div>
+                        <div style="font-size: 13px; color: var(--text-muted);">Completed: <span id="movCompleted">--</span></div>
+                    </div>
+                    <div style="background: #ecfdf5; padding: 16px; border-radius: 8px;">
+                        <div class="card-label">TRANSFERS</div>
+                        <div class="card-value success" style="font-size: 24px; color: var(--success);" id="movTransfers">--</div>
+                        <div style="font-size: 13px; color: var(--text-muted);">Last 30 days</div>
+                    </div>
+                    <div style="background: #fef2f2; padding: 16px; border-radius: 8px;">
+                        <div class="card-label">DISPOSALS</div>
+                        <div class="card-value danger" style="font-size: 24px;" id="movDisposals">--</div>
+                        <div style="font-size: 13px; color: var(--text-muted);">Last 30 days</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Tables Row -->
+            <div class="dashboard-grid grid-cols-2">
+                <!-- Depreciation Status -->
+                <div class="table-container">
+                    <div class="table-header-row">
+                        <div class="table-title">Depreciation Status by Asset Group</div>
+                        <button class="btn btn-outline btn-sm" onclick="window.location.href='pages/reports/depreciation-run-due.html'">View Report</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Asset Group</th>
+                                <th>Overdue</th>
+                                <th>Due Soon</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="depByGroupBody">
+                            <tr><td colspan="4" style="text-align:center; padding:24px; color:var(--text-muted);"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Verification Status -->
+                <div class="table-container">
+                    <div class="table-header-row">
+                        <div class="table-title">Verification Status by Location</div>
+                        <button class="btn btn-outline btn-sm" onclick="window.location.href='pages/reports/verification-drive-due.html'">View Report</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Location</th>
+                                <th>Overdue</th>
+                                <th>Due Soon</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="verByLocBody">
+                            <tr><td colspan="4" style="text-align:center; padding:24px; color:var(--text-muted);"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+</main>
+<script src="./js/api.js?v=639105410856114961"></script>
+<script src="./js/ams-crud.js?v=639104652767176154"></script>
+<script src="./js/app.js?v=639105411013455036"></script>
+<script>
+async function loadDashboard() {
+    try {
+        // Load summary
+        const summaryRes = await AMS_API.get('api/dashboard/summary');
+        const d = amsGetRecord(summaryRes);
+        if (summaryRes.success && d) {
+            document.getElementById('totalAssets').textContent = d.TotalAssets ?? 0;
+            document.getElementById('totalNetValue').textContent = formatCurrency(d.TotalNetValue ?? 0);
+            document.getElementById('depOverdue').textContent = d.DepreciationOverdue ?? 0;
+            document.getElementById('depDueSoon').textContent = (d.DepreciationDueSoon ?? 0) + ' Due Soon';
+            document.getElementById('verOverdue').textContent = d.VerificationOverdue ?? 0;
+            document.getElementById('verDueSoon').textContent = (d.VerificationDueSoon ?? 0) + ' Due Soon';
+            document.getElementById('unregOpen').textContent = d.UnregisteredOpenReports ?? 0;
+            document.getElementById('unregResolved').textContent = d.UnregisteredResolvedReports ?? 0;
+            document.getElementById('unregRecent').textContent = d.UnregisteredReportsLast30Days ?? 0;
+            document.getElementById('recentRuns').innerHTML = (d.DepreciationRunsLast30Days ?? 0) + ' <span style="font-size:14px; font-weight:500; color:var(--text-muted)">Runs</span>';
+            document.getElementById('recentVerifications').textContent = d.VerificationDrivesLast30Days ?? 0;
+        }
+    } catch (e) { console.warn('Summary load error:', e); }
+
+    try {
+        // Load recent activity
+        const actRes = await AMS_API.get('api/dashboard/recent-activity');
+        const activityRows = amsGetRows(actRes);
+        if (actRes.success && activityRows.length) {
+            const runs = activityRows.filter((row) => row.ActivityType === 'Depreciation').length;
+            const verifications = activityRows.filter((row) => row.ActivityType === 'Verification').length;
+            document.getElementById('recentRuns').innerHTML = `${runs} <span style="font-size:14px; font-weight:500; color:var(--text-muted)">Runs</span>`;
+            document.getElementById('recentVerifications').textContent = verifications;
+        }
+    } catch (e) { console.warn('Activity load error:', e); }
+
+    try {
+        // Load movements
+        const movRes = await AMS_API.get('api/dashboard/movements');
+        const m = amsGetRecord(movRes);
+        if (movRes.success && m) {
+            document.getElementById('movLast30').textContent = m.MovementsLast30Days ?? 0;
+            document.getElementById('movTotal').textContent = m.TotalMovements ?? 0;
+            document.getElementById('movPending').textContent = m.PendingMovements ?? 0;
+            document.getElementById('movCompleted').textContent = m.CompletedMovements ?? 0;
+            document.getElementById('movTransfers').textContent = m.TransfersLast30Days ?? 0;
+            document.getElementById('movDisposals').textContent = m.DisposalsLast30Days ?? 0;
+        }
+    } catch (e) { console.warn('Movements load error:', e); }
+
+    try {
+        // Load depreciation by group
+        const depRes = await AMS_API.get('api/dashboard/depreciation-by-group');
+        const depRows = amsGetRows(depRes);
+        if (depRes.success) {
+            const tbody = document.getElementById('depByGroupBody');
+            if (depRows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:16px; color:var(--text-muted);">No data</td></tr>';
+            } else {
+                tbody.innerHTML = depRows.map(r => `<tr>
+                    <td>${escapeHtml(r.GroupName || r.AssetGroup || '-')}</td>
+                    <td>${r.Overdue > 0 ? '<span class="badge bg-danger">' + r.Overdue + '</span>' : '-'}</td>
+                    <td>${r.DueSoon > 0 ? '<span class="badge bg-warning">' + r.DueSoon + '</span>' : '-'}</td>
+                    <td>${r.TotalAssets ?? r.Total ?? 0}</td>
+                </tr>`).join('');
+            }
+        }
+    } catch (e) { console.warn('Depreciation by group load error:', e); }
+
+    try {
+        // Load verification by location
+        const verRes = await AMS_API.get('api/dashboard/verification-by-location');
+        const verRows = amsGetRows(verRes);
+        if (verRes.success) {
+            const tbody = document.getElementById('verByLocBody');
+            if (verRows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:16px; color:var(--text-muted);">No data</td></tr>';
+            } else {
+                tbody.innerHTML = verRows.map(r => `<tr>
+                    <td>${escapeHtml(r.LocationName || '-')}</td>
+                    <td>${r.Overdue > 0 ? '<span class="badge bg-danger">' + r.Overdue + '</span>' : '-'}</td>
+                    <td>${r.DueSoon > 0 ? '<span class="badge bg-warning">' + r.DueSoon + '</span>' : '-'}</td>
+                    <td>${r.TotalAssets ?? r.Total ?? 0}</td>
+                </tr>`).join('');
+            }
+        }
+    } catch (e) { console.warn('Verification by location load error:', e); }
+}
+
+document.addEventListener('DOMContentLoaded', loadDashboard);
+</script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('ams.sidebar.collapsed') === '1') {
+                    document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    <title>Manage Unregistered Report | Asset Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css?v=639105379474343478">
+    
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div>
+            <h1>AMS</h1>
+            <p>Asset Management System</p>
+        </div>
+    </div>
+    <ul class="sidebar-menu">
+        <li class="menu-item"><a href="../index.html" class="menu-link"><i class="fa-solid fa-gauge-high"></i><span class="menu-text">Dashboard</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-register.html" class="menu-link"><i class="fa-solid fa-box-archive"></i><span class="menu-text">Asset Register</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-qr.html" class="menu-link"><i class="fa-solid fa-qrcode"></i><span class="menu-text">Asset QR</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-movement.html" class="menu-link"><i class="fa-solid fa-truck-fast"></i><span class="menu-text">Asset Movement</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-verification.html" class="menu-link"><i class="fa-solid fa-clipboard-check"></i><span class="menu-text">Asset Verification</span></a></li>
+        <li class="menu-item"><a href="../pages/depreciation.html" class="menu-link"><i class="fa-solid fa-calculator"></i><span class="menu-text">Depreciation Entry</span></a></li>
+        <li class="menu-item"><a href="../pages/unregister-assets.html" class="menu-link"><i class="fa-solid fa-circle-question"></i><span class="menu-text">Unregistered Assets</span></a></li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-database"></i><span class="menu-text">Master Data</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/master-data/user.html">Users</a></li>
+                <li><a href="../pages/master-data/vendor.html">Vendors</a></li>
+                <li><a href="../pages/master-data/location.html">Locations</a></li>
+                <li><a href="../pages/master-data/ownership.html">Ownerships</a></li>
+                <li><a href="../pages/master-data/custodian.html">Custodians</a></li>
+                <li><a href="../pages/master-data/tax-block.html">Tax Blocks</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-chart-bar"></i><span class="menu-text">Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/reports/fixed-asset-register.html">Fixed Asset Register</a></li>
+                <li><a href="../pages/reports/depreciation-summary.html">Depreciation Summary</a></li>
+                <li><a href="../pages/reports/depreciation-run-detail.html">Depreciation Run Detail</a></li>
+                <li><a href="../pages/reports/asset-movement-history.html">Asset Movement History</a></li>
+                <li><a href="../pages/reports/asset-verification-summary.html">Asset Verification Summary</a></li>
+                <li><a href="../pages/reports/unregistered-asset-report.html">Unregistered Asset Report</a></li>
+                <li><a href="../pages/reports/asset-by-location.html">Asset by Location</a></li>
+                <li><a href="../pages/reports/asset-by-custodian.html">Asset by Custodian</a></li>
+                <li><a href="../pages/reports/asset-by-vendor.html">Asset by Vendor</a></li>
+                <li><a href="../pages/reports/depreciation-run-due.html">Depreciation Run Due</a></li>
+                <li><a href="../pages/reports/verification-drive-due.html">Verification Drive Due</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-clock-rotate-left"></i><span class="menu-text">Audit Trail Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/audit-trail/asset-register-audit.html">Asset Register Audit</a></li>
+                <li><a href="../pages/audit-trail/asset-attachments-audit.html">Asset Attachments Audit</a></li>
+                <li><a href="../pages/audit-trail/asset-movements-audit.html">Asset Movements Audit</a></li>
+                <li><a href="../pages/audit-trail/depreciation-runs-audit.html">Depreciation Runs Audit</a></li>
+                <li><a href="../pages/audit-trail/depreciation-entries-audit.html">Depreciation Entries Audit</a></li>
+                <li><a href="../pages/audit-trail/verification-drive-audit.html">Verification Drive Audit</a></li>
+                <li><a href="../pages/audit-trail/verification-lines-audit.html">Verification Lines Audit</a></li>
+                <li><a href="../pages/audit-trail/unregistered-reports-audit.html">Unregistered Reports Audit</a></li>
+                <li><a href="../pages/audit-trail/unregistered-report-attachments-audit.html">Unregistered Report Attachments Audit</a></li>
+            </ul>
+        </li>
+    </ul>
+</aside>
+<main class="main-content">
+<header class="header">
+    <div class="header-left">
+        <button class="toggle-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="header-title">Asset Management System</div>
+    </div>
+    <div class="header-right">
+        <span>Welcome, <b id="headerUserName">User</b></span>
+        <a href="#" class="logout-btn" onclick="handleLogout(event)" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a>
+    </div>
+</header>
+<div class="page-container">
+        <div class="page-header">
+            <div class="page-title">
+                <h2 id="pageHeading">Add Unregistered Asset</h2>
+            </div>
+            <button class="btn btn-primary" onclick="window.location.href='unregister-assets.html'">Back to List</button>
+        </div>
+
+        <div class="form-container">
+            <div class="form-header-black">
+                <h3 id="formTitle">Add Unregistered Report</h3>
+                <p>Capture an unregistered asset observation</p>
+            </div>
+            <div class="form-body" id="reportForm">
+                <div class="form-grid form-grid-3">
+                    <div class="form-group">
+                        <label>Location *</label>
+                        <select class="form-control" id="LocationId" data-field="LocationId"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Observed Asset Name *</label>
+                        <input type="text" class="form-control" id="ObservedAssetName" data-field="ObservedAssetName">
+                    </div>
+                    <div class="form-group">
+                        <label>Observer *</label>
+                        <select class="form-control" id="ObserverId" data-field="ObserverId"></select>
+                    </div>
+                </div>
+
+                <div class="form-grid form-grid-3" style="margin-top:16px;">
+                    <div class="form-group">
+                        <label>Observed On</label>
+                        <input type="datetime-local" class="form-control" id="ObservedOn" data-field="ObservedOn">
+                    </div>
+                    <div class="form-group">
+                        <label>Report Status *</label>
+                        <select class="form-control" id="ReportStatusId" data-field="ReportStatusId"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Resolution Status</label>
+                        <select class="form-control" id="ResolutionStatusId" data-field="ResolutionStatusId"></select>
+                    </div>
+                </div>
+
+                <div class="form-grid form-grid-2" style="margin-top:16px;">
+                    <div class="form-group">
+                        <label>Observed Description</label>
+                        <textarea class="form-control" id="ObservedDescription" data-field="ObservedDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Observer Remarks</label>
+                        <textarea class="form-control" id="ObserverRemarks" data-field="ObserverRemarks" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-grid form-grid-3" style="margin-top:16px;">
+                    <div class="form-group">
+                        <label>Linked Asset</label>
+                        <select class="form-control" id="LinkedAssetId" data-field="LinkedAssetId"><option value="">None</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Created Asset</label>
+                        <select class="form-control" id="CreatedAssetId" data-field="CreatedAssetId"><option value="">None</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Resolution Notes</label>
+                        <textarea class="form-control" id="ResolutionNotes" data-field="ResolutionNotes" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 mt-4">
+                    <button class="btn btn-primary" id="saveBtn" onclick="saveReport()">Save</button>
+                    <button class="btn btn-outline" type="button" onclick="window.location.href='unregister-assets.html'">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<script src="../js/api.js?v=639105410856114961"></script>
+<script src="../js/ams-crud.js?v=639104652767176154"></script>
+<script src="../js/app.js?v=639105411013455036"></script>
+<script>
+let editReportId = 0;
+
+async function loadAssetChoices(selectId) {
+    const res = await AMS_API.get('api/?module=asset&action=lookup', { Page: 1, PageSize: 200 });
+    const rows = amsGetRows(res);
+    populateDropdown(selectId, rows.map((row) => ({ Id: row.AssetId, Val: `${row.AssetCode || ''} - ${row.AssetName || ''}` })), 'Id', 'Val', 'None');
+}
+
+async function loadReportFormLookups() {
+    await Promise.all([
+        AMS_API.get('api/lookups/locations-dropdown', { IncludeHeader: 1, HeaderVal: 'Select Location' }).then((res) => amsPopulateOptions('LocationId', res.data || [], 'Id', 'Val', 'Select Location')),
+        amsLoadEntity('ObserverId', 1, { includeHeader: 1, headerVal: 'Select User' }),
+        amsLoadLookup('ReportStatusId', AMS_LOOKUPS.REPORT_STATUS, { uiMode: 1, headerText: 'Select Report Status' }),
+        amsLoadLookup('ResolutionStatusId', AMS_LOOKUPS.RESOLUTION_STATUS, { uiMode: 3, headerText: 'None' }),
+        loadAssetChoices('LinkedAssetId'),
+        loadAssetChoices('CreatedAssetId')
+    ]);
+}
+
+async function loadReport() {
+    const id = amsToInt(amsQueryParam('id'));
+    if (!id) return;
+    const res = await AMS_API.get('api/?module=report&action=get', { ReportId: id });
+    const row = amsGetRecord(res);
+    if (!row) return;
+    editReportId = row.ReportId;
+    document.getElementById('formTitle').textContent = 'Edit Unregistered Report';
+    document.getElementById('pageHeading').textContent = 'Edit Unregistered Asset';
+    amsSetValue('LocationId', row.LocationId);
+    amsSetValue('ObservedAssetName', row.ObservedAssetName || row.ObservedName);
+    amsSetValue('ObserverId', row.ObserverId || row.ReportedById);
+    amsSetValue('ReportStatusId', row.ReportStatusId);
+    amsSetValue('ResolutionStatusId', row.ResolutionStatusId);
+    amsSetValue('ObservedDescription', row.ObservedDescription);
+    amsSetValue('ObserverRemarks', row.ObserverRemarks);
+    amsSetValue('LinkedAssetId', row.LinkedAssetId);
+    amsSetValue('CreatedAssetId', row.CreatedAssetId);
+    amsSetValue('ResolutionNotes', row.ResolutionNotes);
+    if (row.ObservedOn || row.ReportedOn) {
+        amsSetDateTimeLocal('ObservedOn', row.ObservedOn || row.ReportedOn);
+    }
+}
+
+async function saveReport() {
+    let actionById = null;
+    try {
+        actionById = await AMS_API.getActionByIdOrThrow();
+    } catch (error) {
+        showToast(error.message || 'Your session has expired. Please sign in again.', 'error');
+        return;
+    }
+
+    const data = amsFormData('reportForm', (raw) => ({
+        ReportId: editReportId,
+        LocationId: amsToInt(raw.LocationId),
+        ObservedAssetName: amsTrimToNull(raw.ObservedAssetName),
+        ObservedDescription: amsTrimToNull(raw.ObservedDescription),
+        ObserverRemarks: amsTrimToNull(raw.ObserverRemarks),
+        ObservedOn: amsToSqlDateTime(raw.ObservedOn),
+        ObserverId: amsToInt(raw.ObserverId),
+        ReportStatusId: amsToInt(raw.ReportStatusId),
+        ResolutionStatusId: amsToInt(raw.ResolutionStatusId),
+        ResolutionNotes: amsTrimToNull(raw.ResolutionNotes),
+        LinkedAssetId: amsToInt(raw.LinkedAssetId),
+        CreatedAssetId: amsToInt(raw.CreatedAssetId),
+        ActionById: actionById
+    }));
+
+    const requiredError = amsRequireFields(data, [
+        ['LocationId', 'Location'],
+        ['ObservedAssetName', 'Observed Asset Name'],
+        ['ObserverId', 'Observer'],
+        ['ReportStatusId', 'Report Status']
+    ]);
+    if (requiredError) {
+        showToast(requiredError, 'error');
+        return;
+    }
+
+    const fieldErrors = [
+        amsValidateMaxLength(data.ObservedAssetName, 200, 'Observed Asset Name'),
+        amsValidateMaxLength(data.ObservedDescription, 500, 'Observed Description'),
+        amsValidateMaxLength(data.ObserverRemarks, 500, 'Observer Remarks'),
+        amsValidateMaxLength(data.ResolutionNotes, 500, 'Resolution Notes')
+    ].filter(Boolean);
+    if (fieldErrors.length) {
+        showToast(fieldErrors[0], 'error');
+        return;
+    }
+
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true;
+    try {
+        const res = editReportId
+            ? await AMS_API.put('api/?module=report&action=update&ReportId=' + editReportId, data)
+            : await AMS_API.post('api/?module=report&action=add', data);
+        AMS_API.setFlash(res.message || (editReportId ? 'Report updated successfully.' : 'Report created successfully.'), 'success', 'unregister-assets.html');
+        window.location.href = 'unregister-assets.html';
+    } catch (error) {
+        showToast(error.message || 'Unable to save report.', 'error');
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    await loadReportFormLookups();
+    await loadReport();
+});
+</script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('ams.sidebar.collapsed') === '1') {
+                    document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    <title>Add User | Asset Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../css/style.css?v=639105379474343478">
+    
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div>
+            <h1>AMS</h1>
+            <p>Asset Management System</p>
+        </div>
+    </div>
+    <ul class="sidebar-menu">
+        <li class="menu-item"><a href="../../index.html" class="menu-link"><i class="fa-solid fa-gauge-high"></i><span class="menu-text">Dashboard</span></a></li>
+        <li class="menu-item"><a href="../../pages/asset-register.html" class="menu-link"><i class="fa-solid fa-box-archive"></i><span class="menu-text">Asset Register</span></a></li>
+        <li class="menu-item"><a href="../../pages/asset-qr.html" class="menu-link"><i class="fa-solid fa-qrcode"></i><span class="menu-text">Asset QR</span></a></li>
+        <li class="menu-item"><a href="../../pages/asset-movement.html" class="menu-link"><i class="fa-solid fa-truck-fast"></i><span class="menu-text">Asset Movement</span></a></li>
+        <li class="menu-item"><a href="../../pages/asset-verification.html" class="menu-link"><i class="fa-solid fa-clipboard-check"></i><span class="menu-text">Asset Verification</span></a></li>
+        <li class="menu-item"><a href="../../pages/depreciation.html" class="menu-link"><i class="fa-solid fa-calculator"></i><span class="menu-text">Depreciation Entry</span></a></li>
+        <li class="menu-item"><a href="../../pages/unregister-assets.html" class="menu-link"><i class="fa-solid fa-circle-question"></i><span class="menu-text">Unregistered Assets</span></a></li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-database"></i><span class="menu-text">Master Data</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../../pages/master-data/user.html">Users</a></li>
+                <li><a href="../../pages/master-data/vendor.html">Vendors</a></li>
+                <li><a href="../../pages/master-data/location.html">Locations</a></li>
+                <li><a href="../../pages/master-data/ownership.html">Ownerships</a></li>
+                <li><a href="../../pages/master-data/custodian.html">Custodians</a></li>
+                <li><a href="../../pages/master-data/tax-block.html">Tax Blocks</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-chart-bar"></i><span class="menu-text">Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../../pages/reports/fixed-asset-register.html">Fixed Asset Register</a></li>
+                <li><a href="../../pages/reports/depreciation-summary.html">Depreciation Summary</a></li>
+                <li><a href="../../pages/reports/depreciation-run-detail.html">Depreciation Run Detail</a></li>
+                <li><a href="../../pages/reports/asset-movement-history.html">Asset Movement History</a></li>
+                <li><a href="../../pages/reports/asset-verification-summary.html">Asset Verification Summary</a></li>
+                <li><a href="../../pages/reports/unregistered-asset-report.html">Unregistered Asset Report</a></li>
+                <li><a href="../../pages/reports/asset-by-location.html">Asset by Location</a></li>
+                <li><a href="../../pages/reports/asset-by-custodian.html">Asset by Custodian</a></li>
+                <li><a href="../../pages/reports/asset-by-vendor.html">Asset by Vendor</a></li>
+                <li><a href="../../pages/reports/depreciation-run-due.html">Depreciation Run Due</a></li>
+                <li><a href="../../pages/reports/verification-drive-due.html">Verification Drive Due</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-clock-rotate-left"></i><span class="menu-text">Audit Trail Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../../pages/audit-trail/asset-register-audit.html">Asset Register Audit</a></li>
+                <li><a href="../../pages/audit-trail/asset-attachments-audit.html">Asset Attachments Audit</a></li>
+                <li><a href="../../pages/audit-trail/asset-movements-audit.html">Asset Movements Audit</a></li>
+                <li><a href="../../pages/audit-trail/depreciation-runs-audit.html">Depreciation Runs Audit</a></li>
+                <li><a href="../../pages/audit-trail/depreciation-entries-audit.html">Depreciation Entries Audit</a></li>
+                <li><a href="../../pages/audit-trail/verification-drive-audit.html">Verification Drive Audit</a></li>
+                <li><a href="../../pages/audit-trail/verification-lines-audit.html">Verification Lines Audit</a></li>
+                <li><a href="../../pages/audit-trail/unregistered-reports-audit.html">Unregistered Reports Audit</a></li>
+                <li><a href="../../pages/audit-trail/unregistered-report-attachments-audit.html">Unregistered Report Attachments Audit</a></li>
+            </ul>
+        </li>
+    </ul>
+</aside>
+<main class="main-content">
+<header class="header">
+    <div class="header-left">
+        <button class="toggle-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="header-title">Asset Management System</div>
+    </div>
+    <div class="header-right">
+        <span>Welcome, <b id="headerUserName">User</b></span>
+        <a href="#" class="logout-btn" onclick="handleLogout(event)" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a>
+    </div>
+</header>
+<div class="page-container">
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Add User</h2>
+                </div>
+                <button class="btn btn-primary" onclick="window.location.href='user.html'">Back to List</button>
+            </div>
+            <div class="form-container">
+                <div class="form-header-black">
+                    <h3 id="formTitle">Add User</h3>
+                    <p>User master information</p>
+                </div>
+                <div class="form-body" id="userForm">
+                    <div class="form-grid form-grid-3">
+                        <div class="form-group">
+                            <label>User Code *</label>
+                            <input type="text" class="form-control" id="UserCode" data-field="UserCode">
+                        </div>
+                        <div class="form-group">
+                            <label>Display Name *</label>
+                            <input type="text" class="form-control" id="DisplayName" data-field="DisplayName">
+                        </div>
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" class="form-control" id="FullName" data-field="FullName">
+                        </div>
+                    </div>
+                    <div class="form-grid form-grid-3" style="margin-top: 16px;">
+                        <div class="form-group">
+                            <label>Mobile</label>
+                            <input type="text" class="form-control" id="Mobile" data-field="Mobile">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="text" class="form-control" id="Phone" data-field="Phone">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" class="form-control" id="Email" data-field="Email">
+                        </div>
+                    </div>
+                    <div class="form-grid form-grid-3" style="margin-top: 16px;">
+                        <div class="form-group">
+                            <label>Role *</label>
+                            <select class="form-control" id="RoleId" data-field="RoleId">
+                                <option value="">Select Role</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select class="form-control" id="IsActive" data-field="IsActive">
+                                <option value="1">Active</option>
+                                <option value="0">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Login Allowed</label>
+                            <select class="form-control" id="IsLoginAllowed" data-field="IsLoginAllowed">
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid form-grid-2" style="margin-top: 16px;">
+                        <div class="form-group">
+                            <label>Password *</label>
+                            <input type="password" class="form-control" id="Password" data-field="Password">
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password *</label>
+                            <input type="password" class="form-control" id="ConfirmPassword">
+                        </div>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button class="btn btn-primary" id="saveBtn" onclick="saveUser()">Save</button>
+                        <button class="btn btn-outline" type="button" onclick="window.location.href='user.html'">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+</main>
+<script src="../../js/api.js?v=639105410856114961"></script>
+<script src="../../js/ams-crud.js?v=639104652767176154"></script>
+<script src="../../js/app.js?v=639105411013455036"></script>
+<script>
+let editUserId = 0;
+
+async function loadUserLookups() {
+    await amsLoadLookup('RoleId', AMS_LOOKUPS.ROLE, { uiMode: 1, headerText: 'Select Role' });
+}
+
+async function loadUser() {
+    const id = amsToInt(amsQueryParam('id'));
+    if (!id) return;
+
+    const res = await AMS_API.get(`api/users/${id}`);
+    const user = res.data;
+    editUserId = user.UserId;
+    document.getElementById('formTitle').textContent = 'Edit User';
+    ['UserCode', 'DisplayName', 'FullName', 'Mobile', 'Phone', 'Email', 'RoleId', 'IsActive', 'IsLoginAllowed'].forEach((field) => amsSetValue(field, user[field]));
+}
+
+async function saveUser() {
+    const password = document.getElementById('Password').value;
+    const confirmPassword = document.getElementById('ConfirmPassword').value;
+    if (!editUserId && !password) {
+        showToast('Password is required for new users.', 'error');
+        return;
+    }
+    if (password !== confirmPassword) {
+        showToast('Password and confirm password must match.', 'error');
+        return;
+    }
+
+    const data = amsFormData('userForm', (raw) => ({
+        UserId: editUserId,
+        UserCode: raw.UserCode?.trim(),
+        DisplayName: raw.DisplayName?.trim(),
+        FullName: raw.FullName?.trim(),
+        Mobile: amsNullIfEmpty(raw.Mobile),
+        Phone: amsNullIfEmpty(raw.Phone),
+        Email: amsNullIfEmpty(raw.Email),
+        IsActive: amsToInt(raw.IsActive) ?? 1,
+        RoleId: amsToInt(raw.RoleId),
+        Password: amsNullIfEmpty(raw.Password),
+        IsLoginAllowed: amsToInt(raw.IsLoginAllowed) ?? 1,
+        ActionById: AMS_API.getActionById()
+    }));
+
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true;
+
+    try {
+        const res = editUserId
+            ? await AMS_API.put(`api/users/${editUserId}`, data)
+            : await AMS_API.post('api/users', data);
+        showToast(res.message || 'User saved successfully');
+        if (!editUserId && res.data?.UserId) {
+            window.location.href = `add-user.html?id=${res.data.UserId}`;
+        }
+    } catch (error) {
+        showToast(error.message || 'Unable to save user.', 'error');
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    await loadUserLookups();
+    await loadUser();
+});
+</script>
+</body>
+</html>

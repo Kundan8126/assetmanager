@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('ams.sidebar.collapsed') === '1') {
+                    document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    <title>Manage Verification Drive | Asset Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css?v=639105379474343478">
+    
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div>
+            <h1>AMS</h1>
+            <p>Asset Management System</p>
+        </div>
+    </div>
+    <ul class="sidebar-menu">
+        <li class="menu-item"><a href="../index.html" class="menu-link"><i class="fa-solid fa-gauge-high"></i><span class="menu-text">Dashboard</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-register.html" class="menu-link"><i class="fa-solid fa-box-archive"></i><span class="menu-text">Asset Register</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-qr.html" class="menu-link"><i class="fa-solid fa-qrcode"></i><span class="menu-text">Asset QR</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-movement.html" class="menu-link"><i class="fa-solid fa-truck-fast"></i><span class="menu-text">Asset Movement</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-verification.html" class="menu-link"><i class="fa-solid fa-clipboard-check"></i><span class="menu-text">Asset Verification</span></a></li>
+        <li class="menu-item"><a href="../pages/depreciation.html" class="menu-link"><i class="fa-solid fa-calculator"></i><span class="menu-text">Depreciation Entry</span></a></li>
+        <li class="menu-item"><a href="../pages/unregister-assets.html" class="menu-link"><i class="fa-solid fa-circle-question"></i><span class="menu-text">Unregistered Assets</span></a></li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-database"></i><span class="menu-text">Master Data</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/master-data/user.html">Users</a></li>
+                <li><a href="../pages/master-data/vendor.html">Vendors</a></li>
+                <li><a href="../pages/master-data/location.html">Locations</a></li>
+                <li><a href="../pages/master-data/ownership.html">Ownerships</a></li>
+                <li><a href="../pages/master-data/custodian.html">Custodians</a></li>
+                <li><a href="../pages/master-data/tax-block.html">Tax Blocks</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-chart-bar"></i><span class="menu-text">Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/reports/fixed-asset-register.html">Fixed Asset Register</a></li>
+                <li><a href="../pages/reports/depreciation-summary.html">Depreciation Summary</a></li>
+                <li><a href="../pages/reports/depreciation-run-detail.html">Depreciation Run Detail</a></li>
+                <li><a href="../pages/reports/asset-movement-history.html">Asset Movement History</a></li>
+                <li><a href="../pages/reports/asset-verification-summary.html">Asset Verification Summary</a></li>
+                <li><a href="../pages/reports/unregistered-asset-report.html">Unregistered Asset Report</a></li>
+                <li><a href="../pages/reports/asset-by-location.html">Asset by Location</a></li>
+                <li><a href="../pages/reports/asset-by-custodian.html">Asset by Custodian</a></li>
+                <li><a href="../pages/reports/asset-by-vendor.html">Asset by Vendor</a></li>
+                <li><a href="../pages/reports/depreciation-run-due.html">Depreciation Run Due</a></li>
+                <li><a href="../pages/reports/verification-drive-due.html">Verification Drive Due</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-clock-rotate-left"></i><span class="menu-text">Audit Trail Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/audit-trail/asset-register-audit.html">Asset Register Audit</a></li>
+                <li><a href="../pages/audit-trail/asset-attachments-audit.html">Asset Attachments Audit</a></li>
+                <li><a href="../pages/audit-trail/asset-movements-audit.html">Asset Movements Audit</a></li>
+                <li><a href="../pages/audit-trail/depreciation-runs-audit.html">Depreciation Runs Audit</a></li>
+                <li><a href="../pages/audit-trail/depreciation-entries-audit.html">Depreciation Entries Audit</a></li>
+                <li><a href="../pages/audit-trail/verification-drive-audit.html">Verification Drive Audit</a></li>
+                <li><a href="../pages/audit-trail/verification-lines-audit.html">Verification Lines Audit</a></li>
+                <li><a href="../pages/audit-trail/unregistered-reports-audit.html">Unregistered Reports Audit</a></li>
+                <li><a href="../pages/audit-trail/unregistered-report-attachments-audit.html">Unregistered Report Attachments Audit</a></li>
+            </ul>
+        </li>
+    </ul>
+</aside>
+<main class="main-content">
+<header class="header">
+    <div class="header-left">
+        <button class="toggle-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="header-title">Asset Management System</div>
+    </div>
+    <div class="header-right">
+        <span>Welcome, <b id="headerUserName">User</b></span>
+        <a href="#" class="logout-btn" onclick="handleLogout(event)" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a>
+    </div>
+</header>
+<div class="page-container">
+        <div class="page-header">
+            <div class="page-title">
+                <h2 id="pageHeading">Create Drive</h2>
+            </div>
+            <button class="btn btn-primary" onclick="window.location.href='asset-verification.html'">Back to List</button>
+        </div>
+
+        <div class="form-container">
+            <div class="form-header-black">
+                <h3 id="formTitle">Create Verification Drive</h3>
+                <p>Verification drive setup</p>
+            </div>
+            <div class="form-body" id="driveForm">
+                <div class="form-grid form-grid-3">
+                    <div class="form-group">
+                        <label>Drive Name *</label>
+                        <input type="text" class="form-control" id="DriveName" data-field="DriveName">
+                    </div>
+                    <div class="form-group">
+                        <label>Drive Type *</label>
+                        <select class="form-control" id="DriveTypeId" data-field="DriveTypeId"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Drive Owner</label>
+                        <select class="form-control" id="DriveOwnerId" data-field="DriveOwnerId"></select>
+                    </div>
+                </div>
+
+                <div class="form-grid form-grid-3" style="margin-top:16px;">
+                    <div class="form-group">
+                        <label>Verification Year</label>
+                        <input type="number" class="form-control" id="VerificationYear" data-field="VerificationYear">
+                    </div>
+                    <div class="form-group">
+                        <label>Verification Month</label>
+                        <select class="form-control" id="VerificationMonthId" data-field="VerificationMonthId"><option value="">Select Month</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Verification Quarter</label>
+                        <select class="form-control" id="VerificationQuarterId" data-field="VerificationQuarterId"><option value="">Select Quarter</option></select>
+                    </div>
+                </div>
+
+                <div class="form-grid form-grid-2" style="margin-top:16px;">
+                    <div class="form-group">
+                        <label>Verification Date</label>
+                        <input type="date" class="form-control" id="VerificationDate" data-field="VerificationDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <textarea class="form-control" id="Notes" data-field="Notes" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 mt-4">
+                    <button class="btn btn-primary" id="saveBtn" onclick="saveDrive()">Save</button>
+                    <button class="btn btn-outline" type="button" onclick="window.location.href='asset-verification.html'">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-container" id="customDriveAssetsContainer" style="display: none; margin-top: 20px;">
+            <div class="form-header-black">
+                <h3>Allocate Assets</h3>
+                <p>Select assets to include in this custom verification drive</p>
+            </div>
+            <div class="form-body">
+                <div class="flex gap-2 mb-4" style="align-items: flex-end;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Search Assets</label>
+                        <input type="text" class="form-control" id="assetSearchInput" placeholder="Asset Code, Name...">
+                    </div>
+                    <button class="btn btn-outline" type="button" onclick="searchSelectableAssets()">Search</button>
+                </div>
+                
+                <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;"><input type="checkbox" id="selectAllAssets" onclick="toggleAllAssets(this)"></th>
+                                <th>Asset Code</th>
+                                <th>Asset Name</th>
+                                <th>Group</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>In Drive?</th>
+                            </tr>
+                        </thead>
+                        <tbody id="selectableAssetsBody">
+                            <tr><td colspan="7" class="text-center">Loading assets...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="selectableAssetsPagination"></div>
+                
+                <div class="flex gap-2 mt-4">
+                    <button class="btn btn-primary" id="allocateBtn" type="button" onclick="allocateSelectedAssets()">Add Selected to Drive</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<script src="../js/api.js?v=639105410856114961"></script>
+<script src="../js/ams-crud.js?v=639104652767176154"></script>
+<script src="../js/app.js?v=639105411013455036"></script>
+<script>
+let editDriveId = 0;
+let selectableAssetsPage = 1;
+let selectableAssetsPageSize = 10;
+let selectableAssetsPager;
+
+async function loadDriveFormLookups() {
+    await Promise.all([
+        amsLoadLookup('DriveTypeId', AMS_LOOKUPS.DRIVE_TYPE, { uiMode: 1, headerText: 'Select Drive Type' }),
+        amsLoadEntity('DriveOwnerId', 1, { includeHeader: 1, headerVal: 'Select User' }),
+        AMS_API.get('api/verification/months').then((res) => populateDropdown('VerificationMonthId', (res.data || []).map((row) => ({ Value: row.MonthId, Text: row.MonthName })), 'Value', 'Text', 'Select Month')),
+        AMS_API.get('api/verification/quarters').then((res) => populateDropdown('VerificationQuarterId', (res.data || []).map((row) => ({ Value: row.QuarterId, Text: row.QuarterName })), 'Value', 'Text', 'Select Quarter'))
+    ]);
+
+    document.getElementById('DriveTypeId')?.addEventListener('change', (event) => {
+        const driveTypeId = amsToInt(event.target.value);
+        document.getElementById('customDriveAssetsContainer').style.display = [131, 132].includes(driveTypeId) && editDriveId ? 'block' : 'none';
+    });
+}
+
+async function loadDrive() {
+    const id = amsToInt(amsQueryParam('id'));
+    if (!id) return;
+    const res = await AMS_API.get(`api/verification/drives/${id}`);
+    const row = amsGetRecord(res);
+    if (!row) return;
+    editDriveId = row.DriveId;
+    document.getElementById('formTitle').textContent = 'Edit Verification Drive';
+    document.getElementById('pageHeading').textContent = 'Edit Drive';
+    amsSetValue('DriveName', row.DriveName);
+    amsSetValue('DriveTypeId', row.DriveTypeId);
+    amsSetValue('DriveOwnerId', row.DriveOwnerId || row.ProcessOwnerId);
+    amsSetValue('VerificationYear', row.VerificationYear);
+    amsSetValue('VerificationMonthId', row.VerificationMonthId);
+    amsSetValue('VerificationQuarterId', row.VerificationQuarterId || row.VerificationQarterId);
+    amsSetValue('VerificationDate', row.VerificationDate || row.VerificationStartDate);
+    amsSetValue('Notes', row.Notes);
+
+    if (row.DriveTypeId === 131 || row.DriveTypeId === 132) {
+        document.getElementById('customDriveAssetsContainer').style.display = 'block';
+        loadSelectableAssets();
+    }
+}
+
+async function loadSelectableAssets() {
+    const tbody = document.getElementById('selectableAssetsBody');
+    tbody.innerHTML = '<tr><td colspan="7" class="text-center">Loading assets...</td></tr>';
+    selectableAssetsPager?.setLoading('Loading assets...');
+    
+    try {
+        const search = document.getElementById('assetSearchInput').value || '';
+        const res = await AMS_API.get(`api/verification/drives/${editDriveId}/assets`, {
+            Search: search,
+            Page: selectableAssetsPage,
+            PageSize: selectableAssetsPageSize
+        });
+        const list = res.data || [];
+        
+        if (list.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center">No matching assets found.</td></tr>';
+            selectableAssetsPager?.update({ page: selectableAssetsPage, pageSize: selectableAssetsPageSize, totalCount: 0, loadedCount: 0 });
+            return;
+        }
+
+        tbody.innerHTML = list.map(a => `
+            <tr>
+                <td>
+                    <input type="checkbox" class="asset-checkbox" value="${a.AssetId}" ${a.IsAlreadyInDrive ? 'checked disabled' : ''}>
+                </td>
+                <td>${amsEscape(a.AssetCode)}</td>
+                <td>${amsEscape(a.AssetName)}</td>
+                <td>${amsEscape(a.AssetGroup)}</td>
+                <td>${amsEscape(a.Location)}</td>
+                <td><span class="status-badge status-${(a.StatusName || '').toLowerCase() === 'active' ? 'active' : 'inactive'}">${amsEscape(a.StatusName)}</span></td>
+                <td>${a.IsAlreadyInDrive ? '<span class="text-success"><i class="fa fa-check"></i> Yes</span>' : '<span class="text-muted">No</span>'}</td>
+            </tr>
+        `).join('');
+        selectableAssetsPager?.update({
+            page: selectableAssetsPage,
+            pageSize: selectableAssetsPageSize,
+            totalCount: amsGetTotalCount(res, list),
+            loadedCount: list.length
+        });
+    } catch (error) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center text-danger">${amsEscape(error.message || 'Failed to load assets')}</td></tr>`;
+        selectableAssetsPager?.update({ page: selectableAssetsPage, pageSize: selectableAssetsPageSize, totalCount: 0, loadedCount: 0, message: 'Failed to load assets' });
+    }
+}
+
+function searchSelectableAssets() {
+    selectableAssetsPage = 1;
+    loadSelectableAssets();
+}
+
+function toggleAllAssets(cb) {
+    const checkboxes = document.querySelectorAll('.asset-checkbox:not(:disabled)');
+    checkboxes.forEach(c => c.checked = cb.checked);
+}
+
+async function allocateSelectedAssets() {
+    const checkboxes = document.querySelectorAll('.asset-checkbox:checked:not(:disabled)');
+    const ids = Array.from(checkboxes).map(c => parseInt(c.value, 10));
+    
+    if (ids.length === 0) {
+        showToast('Please select at least one asset to add.', 'error');
+        return;
+    }
+    
+    document.getElementById('allocateBtn').disabled = true;
+    try {
+        const res = await AMS_API.post(`api/verification/drives/${editDriveId}/assets`, { AssetIds: ids });
+        showToast(res.message || 'Assets allocated successfully');
+        loadSelectableAssets();
+        document.getElementById('selectAllAssets').checked = false;
+    } catch (error) {
+        showToast(error.message || 'Failed to allocate assets.', 'error');
+    } finally {
+        document.getElementById('allocateBtn').disabled = false;
+    }
+}
+
+async function saveDrive() {
+    let actionContext = null;
+    try {
+        actionContext = await AMS_API.ensureActionContext();
+    } catch (error) {
+        showToast(error.message || 'Your session has expired. Please sign in again.', 'error');
+        return;
+    }
+
+    if (!actionContext.actionById) {
+        showToast('Your session has expired. Please sign in again.', 'error');
+        return;
+    }
+
+    if (actionContext.roleId !== null && ![5, 6].includes(actionContext.roleId)) {
+        showToast('Only Auditor or Audit Manager can create or update verification drives.', 'error');
+        return;
+    }
+
+    const data = amsFormData('driveForm', (raw) => ({
+        DriveId: editDriveId,
+        DriveName: amsTrimToNull(raw.DriveName),
+        DriveTypeId: amsToInt(raw.DriveTypeId),
+        DriveOwnerId: amsToInt(raw.DriveOwnerId),
+        VerificationYear: amsToInt(raw.VerificationYear),
+        VerificationMonthId: amsToInt(raw.VerificationMonthId),
+        VerificationQuarterId: amsToInt(raw.VerificationQuarterId),
+        VerificationDate: amsNullIfEmpty(raw.VerificationDate),
+        Notes: amsTrimToNull(raw.Notes),
+        ActionById: actionContext.actionById
+    }));
+
+    const requiredError = amsRequireFields(data, [
+        ['DriveName', 'Drive Name'],
+        ['DriveTypeId', 'Drive Type']
+    ]);
+    if (requiredError) {
+        showToast(requiredError, 'error');
+        return;
+    }
+
+    const driveNameLengthError = amsValidateMaxLength(data.DriveName, 150, 'Drive Name');
+    if (driveNameLengthError) {
+        showToast(driveNameLengthError, 'error');
+        return;
+    }
+
+    const notesLengthError = amsValidateMaxLength(data.Notes, 1000, 'Notes');
+    if (notesLengthError) {
+        showToast(notesLengthError, 'error');
+        return;
+    }
+
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true;
+    try {
+        const res = editDriveId
+            ? await AMS_API.put(`api/verification/drives/${editDriveId}`, data)
+            : await AMS_API.post('api/verification/drives', data);
+        showToast(res.message || 'Verification drive saved successfully');
+        if (!editDriveId && res.data?.DriveId) {
+            window.location.href = `add-verification-drive.html?id=${res.data.DriveId}`;
+        }
+    } catch (error) {
+        showToast(error.message || 'Unable to save verification drive.', 'error');
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    selectableAssetsPager = amsCreatePagination({
+        container: document.getElementById('selectableAssetsPagination'),
+        pageSize: selectableAssetsPageSize,
+        initialMessage: 'Use search to load selectable assets.',
+        onChange: ({ page, pageSize }) => {
+            selectableAssetsPage = page;
+            selectableAssetsPageSize = pageSize;
+            loadSelectableAssets();
+        }
+    });
+    document.getElementById('assetSearchInput')?.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            searchSelectableAssets();
+        }
+    });
+    await loadDriveFormLookups();
+    await loadDrive();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            try {
+                const sidebarPreference = localStorage.getItem('ams.sidebar.collapsed');
+                if (sidebarPreference === null || sidebarPreference === '1') {
+                    document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    <title>Add Asset | Asset Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css?v=639105379474343478">
+<style>
+.asset-page {
+    max-width: 1360px;
+    margin: 0 auto;
+}
+
+.asset-readonly {
+    background: #eef2f6;
+    color: #475569;
+}
+
+.asset-form-container {
+    border-radius: 14px;
+    overflow: hidden;
+    border-color: #d9e2ec;
+}
+
+.asset-form-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.asset-form-toolbar h3 {
+    margin-bottom: 0;
+}
+
+.asset-form-toolbar p {
+    margin-top: 2px;
+}
+
+.asset-section {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #fff;
+}
+
+.asset-section-title {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.asset-page .form-grid {
+    gap: 14px 16px;
+}
+
+.asset-checkbox {
+    display: flex;
+    flex-direction: column;
+}
+
+.asset-checkbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-top: 8px;
+}
+
+.asset-help {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.asset-form-actions {
+    margin-top: 8px;
+    justify-content: flex-end;
+}
+
+.asset-inline-checkbox {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.asset-inline-checkbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+}
+
+.asset-inline-checkbox span {
+    font-size: 14px;
+    color: #0f172a;
+}
+
+.asset-section-note {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+</style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div>
+            <h1>AMS</h1>
+            <p>Asset Management System</p>
+        </div>
+    </div>
+    <ul class="sidebar-menu">
+        <li class="menu-item"><a href="../index.html" class="menu-link"><i class="fa-solid fa-gauge-high"></i><span class="menu-text">Dashboard</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-register.html" class="menu-link"><i class="fa-solid fa-box-archive"></i><span class="menu-text">Asset Register</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-qr.html" class="menu-link"><i class="fa-solid fa-qrcode"></i><span class="menu-text">Asset QR</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-movement.html" class="menu-link"><i class="fa-solid fa-truck-fast"></i><span class="menu-text">Asset Movement</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-verification.html" class="menu-link"><i class="fa-solid fa-clipboard-check"></i><span class="menu-text">Asset Verification</span></a></li>
+        <li class="menu-item"><a href="../pages/depreciation.html" class="menu-link"><i class="fa-solid fa-calculator"></i><span class="menu-text">Depreciation Entry</span></a></li>
+        <li class="menu-item"><a href="../pages/unregister-assets.html" class="menu-link"><i class="fa-solid fa-circle-question"></i><span class="menu-text">Unregistered Assets</span></a></li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-database"></i><span class="menu-text">Master Data</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/master-data/user.html">Users</a></li>
+                <li><a href="../pages/master-data/vendor.html">Vendors</a></li>
+                <li><a href="../pages/master-data/location.html">Locations</a></li>
+                <li><a href="../pages/master-data/ownership.html">Ownerships</a></li>
+                <li><a href="../pages/master-data/custodian.html">Custodians</a></li>
+                <li><a href="../pages/master-data/tax-block.html">Tax Blocks</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-chart-bar"></i><span class="menu-text">Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/reports/fixed-asset-register.html">Fixed Asset Register</a></li>
+                <li><a href="../pages/reports/depreciation-summary.html">Depreciation Summary</a></li>
+                <li><a href="../pages/reports/depreciation-run-detail.html">Depreciation Run Detail</a></li>
+                <li><a href="../pages/reports/asset-movement-history.html">Asset Movement History</a></li>
+                <li><a href="../pages/reports/asset-verification-summary.html">Asset Verification Summary</a></li>
+                <li><a href="../pages/reports/unregistered-asset-report.html">Unregistered Asset Report</a></li>
+                <li><a href="../pages/reports/asset-by-location.html">Asset by Location</a></li>
+                <li><a href="../pages/reports/asset-by-custodian.html">Asset by Custodian</a></li>
+                <li><a href="../pages/reports/asset-by-vendor.html">Asset by Vendor</a></li>
+                <li><a href="../pages/reports/depreciation-run-due.html">Depreciation Run Due</a></li>
+                <li><a href="../pages/reports/verification-drive-due.html">Verification Drive Due</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-clock-rotate-left"></i><span class="menu-text">Audit Trail Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/audit-trail/asset-register-audit.html">Asset Register Audit</a></li>
+                <li><a href="../pages/audit-trail/asset-attachments-audit.html">Asset Attachments Audit</a></li>
+                <li><a href="../pages/audit-trail/asset-movements-audit.html">Asset Movements Audit</a></li>
+                <li><a href="../pages/audit-trail/depreciation-runs-audit.html">Depreciation Runs Audit</a></li>
+                <li><a href="../pages/audit-trail/depreciation-entries-audit.html">Depreciation Entries Audit</a></li>
+                <li><a href="../pages/audit-trail/verification-drive-audit.html">Verification Drive Audit</a></li>
+                <li><a href="../pages/audit-trail/verification-lines-audit.html">Verification Lines Audit</a></li>
+                <li><a href="../pages/audit-trail/unregistered-reports-audit.html">Unregistered Reports Audit</a></li>
+                <li><a href="../pages/audit-trail/unregistered-report-attachments-audit.html">Unregistered Report Attachments Audit</a></li>
+            </ul>
+        </li>
+    </ul>
+</aside>
+<main class="main-content">
+<header class="header">
+    <div class="header-left">
+        <button class="toggle-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="header-title">Asset Management System</div>
+    </div>
+    <div class="header-right">
+        <span>Welcome, <b id="headerUserName">User</b></span>
+        <a href="#" class="logout-btn" onclick="handleLogout(event)" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a>
+    </div>
+</header>
+<div class="page-container asset-page">
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Manage Asset</h2>
+                </div>
+                <button class="btn btn-primary" onclick="window.location.href='asset-register.html'">Back to List</button>
+            </div>
+
+            <div class="form-container asset-form-container">
+                <div class="form-header-black">
+                    <div class="asset-form-toolbar">
+                        <div>
+                            <h3 id="formTitle">Add Asset</h3>
+                            <p>Asset Register</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-body" id="assetForm">
+                    <section class="asset-section">
+                    <h4 class="asset-section-title">1. Asset Identity</h4>
+                    <div class="form-grid form-grid-3 mb-4">
+                                <div class="form-group">
+                                    <label>Asset Code *</label>
+                                    <input type="text" class="form-control" data-field="AssetCode" id="AssetCode" placeholder="Enter asset code">
+                                </div>
+                                <div class="form-group">
+                                    <label>Asset Name *</label>
+                                    <input type="text" class="form-control" data-field="AssetName" id="AssetName" placeholder="Enter asset name">
+                                </div>
+                                <div class="form-group">
+                                    <label>Parent Asset</label>
+                                    <div class="flex gap-2 form-inline-actions">
+                                        <input type="text" class="form-control asset-readonly" id="ParentAssetDisplay" value="None selected" disabled style="flex:1;">
+                                        <input type="hidden" data-field="ParentAssetId" id="ParentAssetId" value="">
+                                        <button class="btn btn-outline" type="button" style="padding: 4px 12px; font-size: 13px;" onclick="openParentSelect()">Select</button>
+                                        <button class="btn btn-outline" type="button" style="padding: 4px 12px; font-size: 13px;" onclick="clearParent()">Clear</button>
+                                    </div>
+                                </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Asset Parent Hierarchy</label>
+                        <input type="text" class="form-control asset-readonly" id="ParentHierarchy" disabled>
+                    </div>
+                    </section>
+
+                    <section class="asset-section">
+                    <h4 class="asset-section-title">2. Classification, Status & Custody</h4>
+                    <div class="form-grid form-grid-4 mb-4">
+                                <div class="form-group">
+                                    <label>Asset Group *</label>
+                                    <select class="form-control" data-field="AssetGroupId" id="AssetGroupId"><option value="">Select Asset Group</option></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Asset Type *</label>
+                                    <select class="form-control" data-field="AssetTypeId" id="AssetTypeId"><option value="">Select Asset Type</option></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Accounting Treatment *</label>
+                                    <select class="form-control" data-field="AccountingTreatmentId" id="AccountingTreatmentId"><option value="">Select Asset Treatment</option></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Status *</label>
+                                    <select class="form-control" data-field="StatusId" id="StatusId"><option value="">Select Asset Status</option></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Location *</label>
+                                    <select class="form-control" data-field="LocationId" id="LocationId"><option value="">Location</option></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Owner</label>
+                                    <select class="form-control" data-field="OwnerId" id="OwnerId"><option value="">Select Owner</option></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Custodian</label>
+                                    <select class="form-control" data-field="CustodianId" id="CustodianId"><option value="">Select Custodian</option></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>QR Code Size (cm)</label>
+                                    <select class="form-control" data-field="QRCodeSize" id="QRCodeSize">
+                                        <option value="1">1 cm</option>
+                                        <option value="2">2 cm</option>
+                                        <option value="3">3 cm</option>
+                                        <option value="4">4 cm</option>
+                                        <option value="5">5 cm</option>
+                                    </select>
+                                    <div class="asset-help">For printing labels</div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Is Depreciable</label>
+                                    <label class="asset-inline-checkbox">
+                                        <input type="checkbox" data-field="IsDepreciable" id="IsDepreciable" checked>
+                                        <span>Yes</span>
+                                    </label>
+                                </div>
+                    </div>
+                    </section>
+
+                    <section class="asset-section">
+                    <h4 class="asset-section-title">3. Purchase & Vendor</h4>
+                    <div class="form-grid form-grid-4 mb-4">
+                                <div class="form-group">
+                                    <label>Purchase Date *</label>
+                                    <input type="date" class="form-control" data-field="PurchaseDate" id="PurchaseDate">
+                                </div>
+                                <div class="form-group">
+                                    <label>Vendor</label>
+                                    <select class="form-control" data-field="VendorId" id="VendorId"><option value="">Select Vendor</option></select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Invoice No</label>
+                                    <input type="text" class="form-control" data-field="InvoiceNo" id="InvoiceNo">
+                                </div>
+                                <div class="form-group">
+                                    <label>Invoice Date</label>
+                                    <input type="date" class="form-control" data-field="InvoiceDate" id="InvoiceDate">
+                                </div>
+                                <div class="form-group">
+                                    <label>Gross Book Value *</label>
+                                    <input type="number" step="0.01" class="form-control" data-field="GrossBookValue" id="GrossBookValue">
+                                </div>
+                    </div>
+                    </section>
+
+                    <section class="asset-section">
+                    <h4 class="asset-section-title">4. Usage & Disposal</h4>
+                    <div class="form-grid form-grid-4 mb-4">
+                                <div class="form-group">
+                                    <label>Ready To Use Date</label>
+                                    <input type="date" class="form-control" data-field="ReadyToUseDate" id="ReadyToUseDate">
+                                </div>
+                                <div class="form-group">
+                                    <label>Put To Use Date</label>
+                                    <input type="date" class="form-control" data-field="PutToUseDate" id="PutToUseDate">
+                                </div>
+                    </div>
+                    </section>
+
+                    <section class="asset-section" id="booksDepreciationSection">
+                    <h4 class="asset-section-title">5. Books Depreciation (Companies Act / Books)</h4>
+                    <p class="asset-section-note">Books and Tax sections are hidden for expensed assets.</p>
+                    <div class="form-grid form-grid-4 mb-4" id="booksDepreciationFields">
+                                <div class="form-group">
+                                    <label>Books Method</label>
+                                    <select class="form-control" data-field="BooksMethodId" id="BooksMethodId">
+                                        <option value="">Select Depreciation Method</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Books Useful Life (Months)</label>
+                                    <input type="number" min="0" class="form-control" data-field="BooksUsefulLifeMonths" id="BooksUsefulLifeMonths">
+                                </div>
+                                <div class="form-group">
+                                    <label>Books Rate (Annual)</label>
+                                    <input type="number" step="0.000001" min="0" class="form-control" data-field="BooksRateAnnual" id="BooksRateAnnual">
+                                </div>
+                                <div class="form-group">
+                                    <label>Books Proration Mode</label>
+                                    <input type="number" min="1" class="form-control" data-field="BooksProrationModeId" id="BooksProrationModeId" placeholder="Enter proration mode id">
+                                </div>
+                                <div class="form-group">
+                                    <label>Books Residual Value</label>
+                                    <input type="number" step="0.01" min="0" class="form-control" data-field="BooksResidualValue" id="BooksResidualValue">
+                                </div>
+                                <div class="form-group">
+                                    <label>Books Residual %</label>
+                                    <input type="number" step="0.001" min="0" max="100" class="form-control" data-field="BooksResidualPercent" id="BooksResidualPercent">
+                                </div>
+                                <div class="form-group">
+                                    <label>Books Opening As Of</label>
+                                    <input type="date" class="form-control" data-field="BooksOpeningAsOfDate" id="BooksOpeningAsOfDate">
+                                </div>
+                                <div class="form-group">
+                                    <label>Books Opening Gross</label>
+                                    <input type="number" step="0.01" min="0" class="form-control" data-field="BooksOpeningGrossValue" id="BooksOpeningGrossValue">
+                                </div>
+                                <div class="form-group">
+                                    <label>Books Opening Accum Dep</label>
+                                    <input type="number" step="0.01" min="0" class="form-control" data-field="BooksOpeningAccumDep" id="BooksOpeningAccumDep">
+                                </div>
+                                <div class="form-group">
+                                    <label>Books Last Dep To</label>
+                                    <input type="date" class="form-control" data-field="BooksLastDepToDate" id="BooksLastDepToDate">
+                                </div>
+                                <div class="form-group">
+                                    <label>Books Last Closing NV</label>
+                                    <input type="number" step="0.01" min="0" class="form-control" data-field="BooksLastClosingNV" id="BooksLastClosingNV">
+                                </div>
+                                <div class="form-group asset-checkbox">
+                                    <label>Books Dep Blocked</label>
+                                    <input type="checkbox" data-field="BooksIsDepBlocked" id="BooksIsDepBlocked">
+                                </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Books Block Reason</label>
+                        <input type="text" class="form-control" data-field="BooksBlockReason" id="BooksBlockReason" maxlength="200">
+                    </div>
+                    </section>
+
+                    <section class="asset-section" id="taxDepreciationSection">
+                    <h4 class="asset-section-title">6. Tax Depreciation (Income Tax)</h4>
+                    <div class="form-grid form-grid-4 mb-4">
+                                <div class="form-group">
+                                    <label>Tax Block</label>
+                                    <select class="form-control" data-field="TaxBlockId" id="TaxBlockId">
+                                        <option value="">Select Tax Block</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Tax Capitalized Cost</label>
+                                    <input type="number" step="0.01" min="0" class="form-control" data-field="TaxCapitalizedCost" id="TaxCapitalizedCost">
+                                </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Asset Location Hierarchy</label>
+                        <input type="text" class="form-control asset-readonly" id="LocationHierarchy" disabled>
+                    </div>
+                    </section>
+
+                    <section class="asset-section">
+                    <h4 class="asset-section-title">7. Verification Settings</h4>
+                    <div class="form-grid form-grid-4 mb-4">
+                                <div class="form-group asset-checkbox">
+                                    <label>Exclude From Quick Verification</label>
+                                    <input type="checkbox" data-field="ExcludeFromQuickVerification" id="ExcludeFromQuickVerification">
+                                </div>
+                                <div class="form-group asset-checkbox">
+                                    <label>Exclude From Comprehensive Verification</label>
+                                    <input type="checkbox" data-field="ExcludeFromComprehensiveVerification" id="ExcludeFromComprehensiveVerification">
+                                </div>
+                                <div class="form-group">
+                                    <label>Last Verified On</label>
+                                    <input type="text" class="form-control asset-readonly" id="LastVerifiedOn" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label>Last Verified By</label>
+                                    <input type="text" class="form-control asset-readonly" id="LastVerifiedBy" disabled>
+                                </div>
+                    </div>
+                    </section>
+
+                    <section class="asset-section">
+                    <h4 class="asset-section-title">8. Notes</h4>
+                    <div class="form-group mb-4">
+                        <label>Description</label>
+                        <textarea class="form-control" rows="3" data-field="AssetDescription" id="AssetDescription"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <textarea class="form-control" rows="3" data-field="Notes" id="Notes"></textarea>
+                    </div>
+                    </section>
+
+                    <div class="flex gap-2 form-actions asset-form-actions">
+                        <button class="btn btn-outline" style="display:none; border-color:#dc2626; color:#dc2626;" onclick="softDeleteAsset()" id="softDeleteBtn" type="button">Soft Delete</button>
+                        <button class="btn btn-primary" style="background-color: #2563eb;" onclick="saveAsset()" id="saveBtn" type="button">Save Asset</button>
+                        <button class="btn btn-outline" type="button" onclick="window.location.href='asset-register.html'">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+</main>
+<script src="../js/api.js?v=639105410856114961"></script>
+<script src="../js/ams-crud.js?v=639104652767176154"></script>
+<script src="../js/app.js?v=639105411013455036"></script>
+<script>
+async function loadFormDropdowns() {
+    try {
+        await Promise.all([
+            amsLoadEntity('AssetGroupId', 5, { includeHeader: 1, includeInactive: 1, headerVal: 'Select Asset Group' }),
+            amsLoadLookup('AssetTypeId', AMS_LOOKUPS.ASSET_TYPE, { uiMode: 1, headerText: 'Select Asset Type' }),
+            amsLoadLookup('AccountingTreatmentId', AMS_LOOKUPS.ACCOUNTING_TREATMENT, { uiMode: 1, headerText: 'Select Asset Treatment' }),
+            amsLoadLookup('StatusId', AMS_LOOKUPS.ASSET_STATUS, { uiMode: 1, headerText: 'Select Asset Status' }),
+            amsLoadLookup('BooksMethodId', AMS_LOOKUPS.DEPRECIATION_METHOD, { uiMode: 1, headerText: 'Select Depreciation Method' }),
+            AMS_API.get('api/lookups/locations-dropdown', { IncludeInactive: 1, IncludeHeader: 1, HeaderVal: 'Location' }).then((res) => {
+                amsPopulateOptions('LocationId', res.data || [], 'Id', 'Val', 'Location');
+            }),
+            AMS_API.get('api/tax-blocks', { Page: 1, PageSize: 1000 }).then((res) => {
+                const rows = (res.data || []).map((row) => ({
+                    TaxBlockId: row.TaxBlockId,
+                    Label: [row.BlockCode, row.BlockName].filter(Boolean).join(' - ') || (`Tax Block #${row.TaxBlockId}`)
+                }));
+                amsPopulateOptions('TaxBlockId', rows, 'TaxBlockId', 'Label', 'Select Tax Block');
+            }),
+            amsLoadEntity('OwnerId', 3, { includeHeader: 1, includeInactive: 1, headerVal: 'Select Owner' }),
+            amsLoadEntity('CustodianId', 4, { includeHeader: 1, includeInactive: 1, headerVal: 'Select Custodian' }),
+            amsLoadEntity('VendorId', 2, { includeHeader: 1, includeInactive: 1, headerVal: 'Select Vendor' })
+        ]);
+    } catch(e) { console.warn('Dropdown load error:', e); }
+}
+let parentAssetsCache = [];
+let editAssetId = null;
+const editableFieldsFromProcedure = new Set([
+    'AssetCode',
+    'AssetName',
+    'ParentAssetId',
+    'AssetGroupId',
+    'AssetTypeId',
+    'AccountingTreatmentId',
+    'StatusId',
+    'LocationId',
+    'OwnerId',
+    'CustodianId',
+    'QRCodeSize',
+    'PurchaseDate',
+    'VendorId',
+    'InvoiceNo',
+    'InvoiceDate',
+    'GrossBookValue',
+    'IsDepreciable',
+    'ReadyToUseDate',
+    'PutToUseDate',
+    'BooksMethodId',
+    'BooksUsefulLifeMonths',
+    'BooksRateAnnual',
+    'BooksProrationModeId',
+    'BooksResidualValue',
+    'BooksResidualPercent',
+    'BooksOpeningAsOfDate',
+    'BooksOpeningGrossValue',
+    'BooksOpeningAccumDep',
+    'BooksLastDepToDate',
+    'BooksLastClosingNV',
+    'BooksIsDepBlocked',
+    'BooksBlockReason',
+    'TaxBlockId',
+    'TaxCapitalizedCost',
+    'ExcludeFromQuickVerification',
+    'ExcludeFromComprehensiveVerification',
+    'AssetDescription',
+    'Notes'
+]);
+const dateFields = new Set([
+    'PurchaseDate',
+    'InvoiceDate',
+    'ReadyToUseDate',
+    'PutToUseDate',
+    'BooksOpeningAsOfDate',
+    'BooksLastDepToDate'
+]);
+
+function ensureSelectHasValue(target, value, fallbackText) {
+    const select = document.getElementById(target);
+    if (!select || value === null || value === undefined || value === '') return;
+
+    const stringValue = String(value);
+    if (Array.from(select.options).some((option) => option.value === stringValue)) {
+        select.value = stringValue;
+        return;
+    }
+
+    const option = document.createElement('option');
+    option.value = stringValue;
+    option.textContent = fallbackText || `Current (${stringValue})`;
+    select.appendChild(option);
+    select.value = stringValue;
+}
+
+function applyEditFieldRules(isEditing) {
+    document.querySelectorAll('#assetForm [data-field]').forEach((element) => {
+        if (!isEditing) {
+            element.disabled = false;
+            return;
+        }
+
+        element.disabled = !editableFieldsFromProcedure.has(element.dataset.field);
+    });
+}
+
+function setEditFieldValue(field, value) {
+    if (dateFields.has(field)) {
+        amsSetValue(field, value ? formatDate(value) : '');
+        return;
+    }
+    amsSetValue(field, value);
+}
+
+function syncDepreciationSections() {
+    const isDepreciable = amsBool(document.getElementById('IsDepreciable')?.checked);
+    ['booksDepreciationSection', 'taxDepreciationSection'].forEach((sectionId) => {
+        const section = document.getElementById(sectionId);
+        if (!section) return;
+        section.style.display = isDepreciable ? '' : 'none';
+    });
+}
+
+async function loadAssetForEdit(id) {
+    try {
+        const res = await AMS_API.get('api/?module=asset&action=get', { AssetId: id });
+        if (res.success && res.data) {
+            const a = res.data;
+            editAssetId = a.AssetId;
+            document.getElementById('formTitle').textContent = 'Edit Asset';
+            document.getElementById('saveBtn').textContent = 'Update Asset';
+            document.getElementById('softDeleteBtn').style.display = '';
+
+            ['AssetCode','AssetName','InvoiceNo','GrossBookValue','AssetDescription','Notes','PurchaseDate','InvoiceDate','ReadyToUseDate','PutToUseDate','AssetGroupId','AssetTypeId','AccountingTreatmentId','StatusId','LocationId','OwnerId','CustodianId','VendorId','QRCodeSize','BooksMethodId','BooksUsefulLifeMonths','BooksRateAnnual','BooksProrationModeId','BooksResidualValue','BooksResidualPercent','BooksOpeningAsOfDate','BooksOpeningGrossValue','BooksOpeningAccumDep','BooksLastDepToDate','BooksLastClosingNV','BooksBlockReason','TaxBlockId','TaxCapitalizedCost'].forEach(f => {
+                setEditFieldValue(f, a[f]);
+            });
+
+            ensureSelectHasValue('AssetGroupId', a.AssetGroupId, a.AssetGroup || 'Current Group');
+            ensureSelectHasValue('AssetTypeId', a.AssetTypeId, a.AssetType || 'Current Asset Type');
+            ensureSelectHasValue('AccountingTreatmentId', a.AccountingTreatmentId, a.AccountingTreatment || 'Current Treatment');
+            ensureSelectHasValue('StatusId', a.StatusId, a.Status || 'Current Status');
+            ensureSelectHasValue('LocationId', a.LocationId, a.LocationName || a.LocationCode || 'Current Location');
+            ensureSelectHasValue('OwnerId', a.OwnerId, a.OwnerName || 'Current Owner');
+            ensureSelectHasValue('CustodianId', a.CustodianId, a.CustodianName || 'Current Custodian');
+            ensureSelectHasValue('VendorId', a.VendorId, a.VendorName || 'Current Vendor');
+            ensureSelectHasValue('BooksMethodId', a.BooksMethodId, a.BooksMethodId || 'Current Method');
+            ensureSelectHasValue('TaxBlockId', a.TaxBlockId, [a.TaxBlockCode, a.TaxBlockName].filter(Boolean).join(' - ') || 'Current Tax Block');
+
+            amsSetValue('IsDepreciable', a.IsDepreciable);
+            amsSetValue('ExcludeFromQuickVerification', a.ExcludeFromQuickVerification);
+            amsSetValue('ExcludeFromComprehensiveVerification', a.ExcludeFromComprehensiveVerification);
+            amsSetValue('BooksIsDepBlocked', a.BooksIsDepBlocked);
+            amsSetValue('LastVerifiedOn', a.LastVerifiedOn ? formatDate(a.LastVerifiedOn) : '');
+            amsSetValue('LastVerifiedBy', a.LastVerifiedBy || '');
+            amsSetValue('ParentHierarchy', a.AssetParentHierarchy || '');
+            amsSetValue('LocationHierarchy', a.AssetLocationHierarchy || '');
+
+            if (a.ParentAssetId) {
+                const parentFromCache = parentAssetsCache.find((asset) => Number(asset.AssetId) === Number(a.ParentAssetId));
+                document.getElementById('ParentAssetId').value = a.ParentAssetId;
+                document.getElementById('ParentAssetDisplay').value = parentFromCache
+                    ? `${parentFromCache.AssetCode} - ${parentFromCache.AssetName}`
+                    : `Asset #${a.ParentAssetId}`;
+            }
+
+            applyEditFieldRules(true);
+            syncDepreciationSections();
+        }
+    } catch (e) {
+        showToast('Error loading asset: ' + (e.message || 'Unknown'), 'error');
+    }
+}
+
+async function saveAsset() {
+    const isEditing = Boolean(editAssetId);
+    const data = amsFormData('assetForm', (raw) => ({
+        AssetId: editAssetId || 0,
+        AssetCode: raw.AssetCode?.trim(),
+        AssetName: raw.AssetName?.trim(),
+        ParentAssetId: amsToInt(raw.ParentAssetId),
+        AssetGroupId: amsToInt(raw.AssetGroupId),
+        AssetTypeId: amsToInt(raw.AssetTypeId),
+        AccountingTreatmentId: amsToInt(raw.AccountingTreatmentId),
+        AssetDescription: amsNullIfEmpty(raw.AssetDescription),
+        LocationId: amsToInt(raw.LocationId),
+        OwnerId: amsToInt(raw.OwnerId),
+        CustodianId: amsToInt(raw.CustodianId),
+        VendorId: amsToInt(raw.VendorId),
+        InvoiceNo: amsNullIfEmpty(raw.InvoiceNo),
+        InvoiceDate: amsNullIfEmpty(raw.InvoiceDate),
+        PurchaseDate: amsNullIfEmpty(raw.PurchaseDate),
+        GrossBookValue: amsToFloat(raw.GrossBookValue),
+        IsDepreciable: raw.IsDepreciable ? 1 : 0,
+        StatusId: amsToInt(raw.StatusId),
+        ReadyToUseDate: amsNullIfEmpty(raw.ReadyToUseDate),
+        PutToUseDate: amsNullIfEmpty(raw.PutToUseDate),
+        Notes: amsNullIfEmpty(raw.Notes),
+        BooksMethodId: amsNullIfEmpty(raw.BooksMethodId),
+        BooksUsefulLifeMonths: amsToInt(raw.BooksUsefulLifeMonths),
+        BooksRateAnnual: amsToFloat(raw.BooksRateAnnual),
+        BooksProrationModeId: amsToInt(raw.BooksProrationModeId),
+        BooksResidualValue: amsToFloat(raw.BooksResidualValue),
+        BooksResidualPercent: amsToFloat(raw.BooksResidualPercent),
+        BooksOpeningAsOfDate: amsNullIfEmpty(raw.BooksOpeningAsOfDate),
+        BooksOpeningGrossValue: amsToFloat(raw.BooksOpeningGrossValue),
+        BooksOpeningAccumDep: amsToFloat(raw.BooksOpeningAccumDep),
+        BooksLastDepToDate: amsNullIfEmpty(raw.BooksLastDepToDate),
+        BooksLastClosingNV: amsToFloat(raw.BooksLastClosingNV),
+        BooksIsDepBlocked: raw.BooksIsDepBlocked ? 1 : 0,
+        BooksBlockReason: amsNullIfEmpty(raw.BooksBlockReason),
+        TaxBlockId: amsToInt(raw.TaxBlockId),
+        TaxCapitalizedCost: amsToFloat(raw.TaxCapitalizedCost),
+        QRCodeSize: amsToInt(raw.QRCodeSize),
+        ExcludeFromQuickVerification: raw.ExcludeFromQuickVerification ? 1 : 0,
+        ExcludeFromComprehensiveVerification: raw.ExcludeFromComprehensiveVerification ? 1 : 0
+    }));
+    if (!data.IsDepreciable) {
+        data.BooksMethodId = null;
+        data.BooksUsefulLifeMonths = null;
+        data.BooksRateAnnual = null;
+        data.BooksProrationModeId = null;
+        data.BooksResidualValue = null;
+        data.BooksResidualPercent = null;
+        data.BooksOpeningAsOfDate = null;
+        data.BooksOpeningGrossValue = null;
+        data.BooksOpeningAccumDep = null;
+        data.BooksLastDepToDate = null;
+        data.BooksLastClosingNV = null;
+        data.BooksIsDepBlocked = 0;
+        data.BooksBlockReason = null;
+        data.TaxBlockId = null;
+        data.TaxCapitalizedCost = null;
+    }
+    data.ActionById = AMS_API.getActionById();
+
+    const requiredFields = [
+        ['AssetCode', 'Asset Code'],
+        ['AssetName', 'Asset Name'],
+        ['AssetGroupId', 'Asset Group'],
+        ['AssetTypeId', 'Asset Type'],
+        ['AccountingTreatmentId', 'Accounting Treatment'],
+        ['StatusId', 'Status'],
+        ['LocationId', 'Location'],
+        ['PurchaseDate', 'Purchase Date']
+    ];
+    const missing = requiredFields.find(([field]) => !data[field]);
+    if (missing) {
+        showToast(`${missing[1]} is required.`, 'error');
+        return;
+    }
+
+    if (!data.GrossBookValue || Number(data.GrossBookValue) <= 0) {
+        showToast('Gross Book Value must be greater than zero.', 'error');
+        return;
+    }
+
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+
+    try {
+        let res;
+        if (isEditing) {
+            res = await AMS_API.put('api/?module=asset&action=update&AssetId=' + editAssetId, data);
+        } else {
+            res = await AMS_API.post('api/?module=asset&action=add', data);
+        }
+
+        if (res.success) {
+            const savedAssetId = res.data?.asset?.AssetId || editAssetId;
+            const flash = isEditing ? 'updated' : 'added';
+            window.location.href = 'asset-register.html?flash=' + flash + (savedAssetId ? `&assetId=${savedAssetId}` : '');
+        } else {
+            showToast(res.message || 'Error saving asset', 'error');
+        }
+    } catch (e) {
+        showToast(e.message || 'Error saving asset', 'error');
+    }
+
+    btn.disabled = false;
+    btn.textContent = isEditing ? 'Update Asset' : 'Save Asset';
+}
+
+async function softDeleteAsset() {
+    if (!editAssetId) return;
+    const confirmed = window.confirm('Are you sure you want to soft delete this asset?');
+    if (!confirmed) return;
+
+    const btn = document.getElementById('softDeleteBtn');
+    const oldText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Deleting...';
+
+    try {
+        const res = await AMS_API.post('api/?module=asset&action=soft-delete', {
+            AssetId: editAssetId,
+            DeletedReasonId: null,
+            ActionById: AMS_API.getActionById()
+        });
+
+        if (res.success) {
+            window.location.href = `asset-register.html?flash=deleted&assetId=${encodeURIComponent(editAssetId)}`;
+            return;
+        }
+        showToast(res.message || 'Unable to delete asset.', 'error');
+    } catch (e) {
+        showToast(e.message || 'Unable to delete asset.', 'error');
+    }
+
+    btn.disabled = false;
+    btn.textContent = oldText;
+}
+
+function clearParent() {
+    document.getElementById('ParentAssetId').value = '';
+    document.getElementById('ParentAssetDisplay').value = 'None selected';
+    document.getElementById('ParentHierarchy').value = '';
+}
+
+function openParentSelect() {
+    if (!parentAssetsCache.length) {
+        showToast('Parent asset options are still loading. Please try again.', 'warning');
+        return;
+    }
+
+    const message = parentAssetsCache
+        .slice(0, 25)
+        .map((asset) => `${asset.AssetId}: ${asset.AssetCode} - ${asset.AssetName}`)
+        .join('\n');
+    const selected = window.prompt(`Enter parent asset id:\n\n${message}`);
+    const selectedId = amsToInt(selected);
+    if (!selectedId) return;
+
+    const match = parentAssetsCache.find((asset) => Number(asset.AssetId) === selectedId);
+    if (!match) {
+        showToast('Selected parent asset was not found in the current lookup list.', 'error');
+        return;
+    }
+
+    document.getElementById('ParentAssetId').value = match.AssetId;
+    document.getElementById('ParentAssetDisplay').value = `${match.AssetCode} - ${match.AssetName}`;
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    await loadFormDropdowns();
+    amsSetValue('BooksProrationModeId', 1);
+    const isDepreciableInput = document.getElementById('IsDepreciable');
+    const accountingTreatmentInput = document.getElementById('AccountingTreatmentId');
+    isDepreciableInput?.addEventListener('change', syncDepreciationSections);
+    accountingTreatmentInput?.addEventListener('change', () => {
+        const selectedTreatment = String(accountingTreatmentInput.value || '');
+        if (selectedTreatment === '22') {
+            isDepreciableInput.checked = false;
+        }
+        syncDepreciationSections();
+    });
+    const assetLookup = await AMS_API.get('api/?module=asset&action=lookup', { Page: 1, PageSize: 1000 });
+    parentAssetsCache = Array.isArray(assetLookup.data) ? assetLookup.data : [];
+    const id = amsQueryParam('id');
+    if (id) {
+        parentAssetsCache = parentAssetsCache.filter((asset) => Number(asset.AssetId) !== Number(id));
+        await loadAssetForEdit(id);
+        return;
+    }
+    applyEditFieldRules(false);
+    syncDepreciationSections();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('ams.sidebar.collapsed') === '1') {
+                    document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    <title>Asset Movements List | Asset Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css?v=639105379474343478">
+    
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div>
+            <h1>AMS</h1>
+            <p>Asset Management System</p>
+        </div>
+    </div>
+    <ul class="sidebar-menu">
+        <li class="menu-item"><a href="../index.html" class="menu-link"><i class="fa-solid fa-gauge-high"></i><span class="menu-text">Dashboard</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-register.html" class="menu-link"><i class="fa-solid fa-box-archive"></i><span class="menu-text">Asset Register</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-qr.html" class="menu-link"><i class="fa-solid fa-qrcode"></i><span class="menu-text">Asset QR</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-movement.html" class="menu-link"><i class="fa-solid fa-truck-fast"></i><span class="menu-text">Asset Movement</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-verification.html" class="menu-link"><i class="fa-solid fa-clipboard-check"></i><span class="menu-text">Asset Verification</span></a></li>
+        <li class="menu-item"><a href="../pages/depreciation.html" class="menu-link"><i class="fa-solid fa-calculator"></i><span class="menu-text">Depreciation Entry</span></a></li>
+        <li class="menu-item"><a href="../pages/unregister-assets.html" class="menu-link"><i class="fa-solid fa-circle-question"></i><span class="menu-text">Unregistered Assets</span></a></li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-database"></i><span class="menu-text">Master Data</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/master-data/user.html">Users</a></li>
+                <li><a href="../pages/master-data/vendor.html">Vendors</a></li>
+                <li><a href="../pages/master-data/location.html">Locations</a></li>
+                <li><a href="../pages/master-data/ownership.html">Ownerships</a></li>
+                <li><a href="../pages/master-data/custodian.html">Custodians</a></li>
+                <li><a href="../pages/master-data/tax-block.html">Tax Blocks</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-chart-bar"></i><span class="menu-text">Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/reports/fixed-asset-register.html">Fixed Asset Register</a></li>
+                <li><a href="../pages/reports/depreciation-summary.html">Depreciation Summary</a></li>
+                <li><a href="../pages/reports/depreciation-run-detail.html">Depreciation Run Detail</a></li>
+                <li><a href="../pages/reports/asset-movement-history.html">Asset Movement History</a></li>
+                <li><a href="../pages/reports/asset-verification-summary.html">Asset Verification Summary</a></li>
+                <li><a href="../pages/reports/unregistered-asset-report.html">Unregistered Asset Report</a></li>
+                <li><a href="../pages/reports/asset-by-location.html">Asset by Location</a></li>
+                <li><a href="../pages/reports/asset-by-custodian.html">Asset by Custodian</a></li>
+                <li><a href="../pages/reports/asset-by-vendor.html">Asset by Vendor</a></li>
+                <li><a href="../pages/reports/depreciation-run-due.html">Depreciation Run Due</a></li>
+                <li><a href="../pages/reports/verification-drive-due.html">Verification Drive Due</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-clock-rotate-left"></i><span class="menu-text">Audit Trail Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/audit-trail/asset-register-audit.html">Asset Register Audit</a></li>
+                <li><a href="../pages/audit-trail/asset-attachments-audit.html">Asset Attachments Audit</a></li>
+                <li><a href="../pages/audit-trail/asset-movements-audit.html">Asset Movements Audit</a></li>
+                <li><a href="../pages/audit-trail/depreciation-runs-audit.html">Depreciation Runs Audit</a></li>
+                <li><a href="../pages/audit-trail/depreciation-entries-audit.html">Depreciation Entries Audit</a></li>
+                <li><a href="../pages/audit-trail/verification-drive-audit.html">Verification Drive Audit</a></li>
+                <li><a href="../pages/audit-trail/verification-lines-audit.html">Verification Lines Audit</a></li>
+                <li><a href="../pages/audit-trail/unregistered-reports-audit.html">Unregistered Reports Audit</a></li>
+                <li><a href="../pages/audit-trail/unregistered-report-attachments-audit.html">Unregistered Report Attachments Audit</a></li>
+            </ul>
+        </li>
+    </ul>
+</aside>
+<main class="main-content">
+<header class="header">
+    <div class="header-left">
+        <button class="toggle-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="header-title">Asset Management System</div>
+    </div>
+    <div class="header-right">
+        <span>Welcome, <b id="headerUserName">User</b></span>
+        <a href="#" class="logout-btn" onclick="handleLogout(event)" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a>
+    </div>
+</header>
+<div class="page-container">
+            <div class="page-header">
+                <div class="page-title">
+                    <h2>Asset Movements List</h2>
+                </div>
+                <button class="btn btn-primary" onclick="window.location.href='add-movement.html'">Add Movement</button>
+            </div>
+
+            <!-- Search Panel -->
+            <div class="search-panel">
+                <div class="search-header">
+                    <div class="search-title">Search Panel</div>
+                </div>
+                <div class="search-panel-form">
+                    <div class="form-grid form-grid-4" style="align-items: end;">
+                        <div class="form-group">
+                            <label>Search</label>
+                            <input type="text" class="form-control" id="searchText" placeholder="asset / ref / type / reason / moved by...">
+                        </div>
+                        <div class="form-group">
+                            <label>Asset Id</label>
+                            <input type="text" class="form-control" id="assetIdFilter">
+                        </div>
+                        <div class="form-group">
+                            <label>Movement Type</label>
+                            <select class="form-control" id="movementTypeFilter">
+                                <option value="">All Movement Types</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>From</label>
+                            <input type="date" class="form-control" id="fromDate">
+                        </div>
+                        <div class="form-group">
+                            <label>To</label>
+                            <input type="date" class="form-control" id="toDate">
+                        </div>
+                    </div>
+                    <div class="search-panel-footer">
+                        <button class="btn btn-outline" onclick="loadMovements()">Search</button>
+                        <button class="btn btn-outline" onclick="clearFilters()">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Asset</th>
+                            <th>Type</th>
+                            <th>Moved On</th>
+                            <th>From &rarr; To (Location)</th>
+                            <th>From &rarr; To (Custodian)</th>
+                            <th>Ref</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="movementsTableBody"></tbody>
+                </table>
+                <div class="empty-state" id="movementEmptyState">
+                    Click Search to load data.
+                </div>
+                <div class="empty-state empty-state-small"
+                    style="text-align: left; border-top: 1px solid var(--border);" id="movementSummary">
+                    Use filters and click Search to load data.
+                </div>
+            </div>
+
+        </div>
+</main>
+<script src="../js/api.js?v=639105410856114961"></script>
+<script src="../js/ams-crud.js?v=639104652767176154"></script>
+<script src="../js/app.js?v=639105411013455036"></script>
+<script>
+let currentPage = 1;
+let pageSize = 10;
+let movementPager;
+
+async function loadMovementLookups() {
+    await amsLoadLookup('movementTypeFilter', AMS_LOOKUPS.MOVEMENT_TYPE, { uiMode: 2, headerText: 'All Movement Types' });
+}
+
+function formatDateOnlyLocal(value) {
+    if (!value) return '-';
+    const text = String(value).trim();
+    const direct = text.match(/^(\d{4}-\d{2}-\d{2})/);
+    if (direct) return direct[1];
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return text;
+    const yyyy = date.getFullYear();
+    const mm = String(date.getMonth() + 1).padStart(2, '0');
+    const dd = String(date.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+}
+async function loadMovements() {
+    const params = {
+        Search: document.getElementById('searchText').value || '',
+        AssetId: document.getElementById('assetIdFilter').value || '',
+        MovementTypeId: amsQueryFilterValue('movementTypeFilter'),
+        FromDate: document.getElementById('fromDate').value || '',
+        ToDate: document.getElementById('toDate').value || '',
+        Page: currentPage,
+        PageSize: pageSize
+    };
+    movementPager?.setLoading('Loading movements...');
+    const res = await AMS_API.get('api/movements', params);
+    const rows = amsGetRows(res);
+    const tbody = document.getElementById('movementsTableBody');
+    const emptyState = document.getElementById('movementEmptyState');
+    if (!rows.length) {
+        tbody.innerHTML = '';
+        emptyState.style.display = 'block';
+        emptyState.textContent = 'No movements found.';
+        movementPager?.update({ page: currentPage, pageSize, totalCount: 0, loadedCount: 0 });
+        return;
+    }
+
+    emptyState.style.display = 'none';
+    tbody.innerHTML = rows.map((row) => `<tr data-movement-id="${escapeHtml(row.MovementId || '')}">
+        <td>${escapeHtml(row.MovementId || '')}</td>
+        <td>${escapeHtml(`${row.AssetCode || ''}${row.AssetCode && row.AssetName ? ' - ' : ''}${row.AssetName || ''}` || `Asset #${row.AssetId || '-'}`)}</td>
+        <td>${escapeHtml(row.MovementType || '-')}</td>
+        <td>${escapeHtml(formatDateOnlyLocal(row.MovedOn || row.MovementOn))}</td>
+        <td>${escapeHtml(`${row.FromLocation || '-'} -> ${row.ToLocation || '-'}`)}</td>
+        <td>${escapeHtml(`${row.FromCustodian || '-'} -> ${row.ToCustodian || '-'}`)}</td>
+        <td>${escapeHtml(row.RefNo || '-')}</td>
+        <td><a href="add-movement.html?id=${row.MovementId}" class="btn btn-outline btn-sm">Edit</a></td>
+    </tr>`).join('');
+    movementPager?.update({ page: currentPage, pageSize, totalCount: amsGetTotalCount(res, rows), loadedCount: rows.length });
+}
+
+function clearFilters() {
+    ['searchText', 'assetIdFilter', 'fromDate', 'toDate'].forEach((id) => { document.getElementById(id).value = ''; });
+    document.getElementById('movementTypeFilter').selectedIndex = 0;
+    currentPage = 1;
+    loadMovements();
+}
+
+function handleMovementFlash() {
+    const flash = amsQueryParam('flash');
+    const movementId = amsQueryParam('movementId');
+    if (!flash && !movementId) return;
+
+    if (flash === 'added') {
+        showToast('Movement saved successfully.');
+    } else if (flash === 'updated') {
+        showToast('Movement updated successfully.');
+    }
+
+    if (movementId) {
+        setTimeout(() => {
+            const row = document.querySelector(`[data-movement-id="${movementId}"]`);
+            if (!row) return;
+            row.style.backgroundColor = '#ecfdf5';
+            row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }, 50);
+    }
+
+    const url = new URL(window.location.href);
+    url.searchParams.delete('flash');
+    url.searchParams.delete('movementId');
+    window.history.replaceState({}, '', url.toString());
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    movementPager = amsCreatePagination({
+        container: document.getElementById('movementSummary'),
+        pageSize,
+        initialMessage: 'Use filters and click Search to load data.',
+        onChange: ({ page, pageSize: newPageSize }) => {
+            currentPage = page;
+            pageSize = newPageSize;
+            loadMovements();
+        }
+    });
+    await loadMovementLookups();
+    await loadMovements();
+    handleMovementFlash();
+});
+</script>
+</body>
+</html>
+

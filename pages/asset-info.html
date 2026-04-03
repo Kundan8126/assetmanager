@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('ams.sidebar.collapsed') === '1') {
+                    document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    <title>Asset Details | Asset Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css?v=639105379474343478">
+    <style>
+        .detail-hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .detail-title-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .detail-hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .detail-title-row h2 {
+            margin: 0;
+        }
+
+        .detail-subtitle {
+            margin-top: 6px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .detail-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .detail-tab {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text-muted);
+            border-radius: 999px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .detail-tab.active {
+            color: #fff;
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .detail-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .detail-section.full {
+            grid-column: 1 / -1;
+        }
+
+        .detail-section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+        }
+
+        .detail-section-header h3 {
+            margin: 0;
+            font-size: 16px;
+            color: var(--text-main);
+        }
+
+        .detail-section-body {
+            padding: 18px;
+        }
+
+        .detail-fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px 16px;
+        }
+
+        .detail-field {
+            padding: 12px 14px;
+            border: 1px solid #e8edf4;
+            border-radius: 12px;
+            background: #fbfcfe;
+            min-height: 76px;
+        }
+
+        .detail-field-label {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .detail-field-value {
+            color: var(--text-main);
+            font-size: 14px;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .detail-field-value.empty {
+            color: var(--text-muted);
+        }
+
+        .detail-table-wrap {
+            overflow-x: auto;
+        }
+
+        .detail-table-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .detail-note {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .detail-loading,
+        .detail-error {
+            padding: 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+        }
+
+        .detail-error {
+            color: var(--danger);
+        }
+
+        @media (max-width: 980px) {
+            .detail-grid,
+            .detail-fields {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div>
+            <h1>AMS</h1>
+            <p>Asset Management System</p>
+        </div>
+    </div>
+    <ul class="sidebar-menu">
+        <li class="menu-item"><a href="../index.html" class="menu-link"><i class="fa-solid fa-gauge-high"></i><span class="menu-text">Dashboard</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-register.html" class="menu-link"><i class="fa-solid fa-box-archive"></i><span class="menu-text">Asset Register</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-qr.html" class="menu-link"><i class="fa-solid fa-qrcode"></i><span class="menu-text">Asset QR</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-movement.html" class="menu-link"><i class="fa-solid fa-truck-fast"></i><span class="menu-text">Asset Movement</span></a></li>
+        <li class="menu-item"><a href="../pages/asset-verification.html" class="menu-link"><i class="fa-solid fa-clipboard-check"></i><span class="menu-text">Asset Verification</span></a></li>
+        <li class="menu-item"><a href="../pages/depreciation.html" class="menu-link"><i class="fa-solid fa-calculator"></i><span class="menu-text">Depreciation Entry</span></a></li>
+        <li class="menu-item"><a href="../pages/unregister-assets.html" class="menu-link"><i class="fa-solid fa-circle-question"></i><span class="menu-text">Unregistered Assets</span></a></li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-database"></i><span class="menu-text">Master Data</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/master-data/user.html">Users</a></li>
+                <li><a href="../pages/master-data/vendor.html">Vendors</a></li>
+                <li><a href="../pages/master-data/location.html">Locations</a></li>
+                <li><a href="../pages/master-data/ownership.html">Ownerships</a></li>
+                <li><a href="../pages/master-data/custodian.html">Custodians</a></li>
+                <li><a href="../pages/master-data/tax-block.html">Tax Blocks</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-chart-bar"></i><span class="menu-text">Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/reports/fixed-asset-register.html">Fixed Asset Register</a></li>
+                <li><a href="../pages/reports/depreciation-summary.html">Depreciation Summary</a></li>
+                <li><a href="../pages/reports/depreciation-run-detail.html">Depreciation Run Detail</a></li>
+                <li><a href="../pages/reports/asset-movement-history.html">Asset Movement History</a></li>
+                <li><a href="../pages/reports/asset-verification-summary.html">Asset Verification Summary</a></li>
+                <li><a href="../pages/reports/unregistered-asset-report.html">Unregistered Asset Report</a></li>
+                <li><a href="../pages/reports/asset-by-location.html">Asset by Location</a></li>
+                <li><a href="../pages/reports/asset-by-custodian.html">Asset by Custodian</a></li>
+                <li><a href="../pages/reports/asset-by-vendor.html">Asset by Vendor</a></li>
+                <li><a href="../pages/reports/depreciation-run-due.html">Depreciation Run Due</a></li>
+                <li><a href="../pages/reports/verification-drive-due.html">Verification Drive Due</a></li>
+            </ul>
+        </li>
+        <li class="menu-item has-submenu">
+            <a href="#" class="menu-link">
+                <i class="fa-solid fa-clock-rotate-left"></i><span class="menu-text">Audit Trail Reports</span><i class="fa-solid fa-chevron-down menu-arrow"></i>
+            </a>
+            <ul class="submenu">
+                <li><a href="../pages/audit-trail/asset-register-audit.html">Asset Register Audit</a></li>
+                <li><a href="../pages/audit-trail/asset-attachments-audit.html">Asset Attachments Audit</a></li>
+                <li><a href="../pages/audit-trail/asset-movements-audit.html">Asset Movements Audit</a></li>
+                <li><a href="../pages/audit-trail/depreciation-runs-audit.html">Depreciation Runs Audit</a></li>
+                <li><a href="../pages/audit-trail/depreciation-entries-audit.html">Depreciation Entries Audit</a></li>
+                <li><a href="../pages/audit-trail/verification-drive-audit.html">Verification Drive Audit</a></li>
+                <li><a href="../pages/audit-trail/verification-lines-audit.html">Verification Lines Audit</a></li>
+                <li><a href="../pages/audit-trail/unregistered-reports-audit.html">Unregistered Reports Audit</a></li>
+                <li><a href="../pages/audit-trail/unregistered-report-attachments-audit.html">Unregistered Report Attachments Audit</a></li>
+            </ul>
+        </li>
+    </ul>
+</aside>
+<main class="main-content">
+<header class="header">
+    <div class="header-left">
+        <button class="toggle-btn" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+        <div class="header-title">Asset Management System</div>
+    </div>
+    <div class="header-right">
+        <span>Welcome, <b id="headerUserName">User</b></span>
+        <a href="#" class="logout-btn" onclick="handleLogout(event)" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></a>
+    </div>
+</header>
+<div class="page-container">
+    <div class="detail-hero">
+        <div>
+            <div class="detail-title-row">
+                <div class="page-title">
+                    <h2>Asset Details</h2>
+                    <p id="assetSubtitle" class="detail-subtitle">Loading asset information...</p>
+                </div>
+            </div>
+        </div>
+        <div class="detail-hero-actions">
+            <span class="badge" id="assetIdBadge">ID: -</span>
+            <a href="#" id="editAssetBtn" class="btn btn-primary"><i class="fa-solid fa-pen-to-square"></i> Edit Asset</a>
+            <a href="asset-register.html" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back</a>
+        </div>
+    </div>
+
+    <div class="detail-tabs" id="assetDetailTabs">
+        <button type="button" class="detail-tab active" data-tab="asset-info">Asset Info</button>
+        <button type="button" class="detail-tab" data-tab="movement-history">Movement History</button>
+        <button type="button" class="detail-tab" data-tab="books-depreciation">Books Depreciation</button>
+        <button type="button" class="detail-tab" data-tab="tax-depreciation">Tax Depreciation</button>
+        <button type="button" class="detail-tab" data-tab="physical-verification">Physical Verification</button>
+    </div>
+
+    <div id="assetInfoState" class="detail-loading">
+        <i class="fa-solid fa-spinner fa-spin"></i> Loading asset details...
+    </div>
+
+    <div id="assetInfoContent" style="display:none;">
+        <div class="detail-grid" id="assetSections"></div>
+    </div>
+</div>
+</main>
+<script src="../js/api.js?v=639105410856114961"></script>
+<script src="../js/ams-crud.js?v=639104652767176154"></script>
+<script src="../js/app.js?v=639105411013455036"></script>
+<script>
+const assetId = Number(new URLSearchParams(window.location.search).get('id') || 0);
+const assetPageState = {
+    activeTab: 'asset-info',
+    asset: null,
+    parentAsset: null,
+    attachments: [],
+    cache: {}
+};
+
+function textOrDash(value) {
+    if (value === null || value === undefined) return '-';
+    const text = String(value).trim();
+    return text === '' ? '-' : text;
+}
+
+function yesNo(value) {
+    if (value === null || value === undefined || value === '') return '-';
+    return Number(value) === 1 || value === true ? 'Yes' : 'No';
+}
+
+function formatDateValue(value) {
+    if (!value) return '-';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return textOrDash(value);
+    return date.toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+    });
+}
+
+function formatDateTimeValue(value) {
+    if (!value) return '-';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return textOrDash(value);
+    return date.toLocaleString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+}
+
+function formatCurrencyValue(value) {
+    if (value === null || value === undefined || value === '') return '-';
+    const number = Number(value);
+    if (Number.isNaN(number)) return textOrDash(value);
+    return number.toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function composeCodeName(code, name) {
+    const safeCode = textOrDash(code);
+    const safeName = textOrDash(name);
+    if (safeCode === '-' && safeName === '-') return '-';
+    if (safeCode === '-') return safeName;
+    if (safeName === '-') return safeCode;
+    return `${safeCode} - ${safeName}`;
+}
+
+function composeNameWithId(name, id) {
+    const safeName = textOrDash(name);
+    const safeId = textOrDash(id);
+    if (safeName === '-' && safeId === '-') return '-';
+    if (safeName === '-') return safeId;
+    if (safeId === '-') return safeName;
+    return `${safeName} (${safeId})`;
+}
+
+function renderFields(fields) {
+    return `
+        <div class="detail-fields">
+            ${fields.map((field) => {
+                const value = textOrDash(field.value);
+                return `
+                    <div class="detail-field">
+                        <span class="detail-field-label">${escapeHtml(field.label)}</span>
+                        <div class="detail-field-value${value === '-' ? ' empty' : ''}">${escapeHtml(value)}</div>
+                    </div>
+                `;
+            }).join('')}
+        </div>
+    `;
+}
+
+function resolveAttachmentHref(row) {
+    const raw = textOrDash(row.FilePath);
+    if (raw === '-') return '';
+    if (/^https?:\/\//i.test(raw)) return raw;
+    if (raw.startsWith('../') || raw.startsWith('./') || raw.startsWith('/')) return raw;
+    return '../' + raw.replace(/^\/+/, '');
+}
+
+function renderAttachments(rows) {
+    if (!rows.length) {
+        return '<div class="empty-state" style="display:block;">No attachments found for this asset.</div>';
+    }
+
+    return `
+        <div class="detail-table-wrap table-container" style="padding:0; box-shadow:none; border:none; background:transparent;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>File</th>
+                        <th>Uploaded</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rows.map((row) => {
+                        const href = resolveAttachmentHref(row);
+                        const uploaded = `${textOrDash(row.UploadedBy)}${row.UploadedOn ? ' on ' + formatDateTimeValue(row.UploadedOn) : ''}`;
+                        const actionCell = href
+                            ? `<a href="${escapeHtml(href)}" class="btn btn-outline btn-sm" target="_blank" rel="noopener">View</a>`
+                            : '<span class="detail-note">File path unavailable</span>';
+                        return `
+                            <tr>
+                                <td>${escapeHtml(textOrDash(row.AttachmentType))}</td>
+                                <td>${escapeHtml(textOrDash(row.OriginalFileName || row.StoredFileName))}</td>
+                                <td>${escapeHtml(uploaded)}</td>
+                                <td>${actionCell}</td>
+                            </tr>
+                        `;
+                    }).join('')}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+function buildSections(asset, parentAsset, attachments) {
+    const parentLabel = parentAsset
+        ? composeCodeName(parentAsset.AssetCode, parentAsset.AssetName)
+        : textOrDash(asset.ParentAssetId);
+
+    return [
+        {
+            title: 'Identification',
+            icon: 'fa-fingerprint',
+            fields: [
+                { label: 'Code', value: asset.AssetCode },
+                { label: 'Name', value: asset.AssetName },
+                { label: 'Hierarchy', value: asset.AssetHierarchy || asset.AssetParentHierarchy },
+                { label: 'Parent Asset', value: parentLabel }
+            ]
+        },
+        {
+            title: 'Classification',
+            icon: 'fa-sitemap',
+            fields: [
+                { label: 'Asset Group', value: composeCodeName(asset.GroupCode, asset.AssetGroup) },
+                { label: 'Asset Type', value: asset.AssetType },
+                { label: 'Accounting', value: asset.AccountingTreatment },
+                { label: 'Status', value: asset.Status }
+            ]
+        },
+        {
+            title: 'Location & Parties',
+            icon: 'fa-location-dot',
+            fields: [
+                { label: 'Location', value: composeCodeName(asset.LocationCode, asset.LocationName) },
+                { label: 'Vendor', value: composeCodeName(asset.VendorCode, asset.VendorName) },
+                { label: 'Owner', value: composeCodeName(asset.OwnerCode, asset.OwnerName) },
+                { label: 'Custodian', value: composeCodeName(asset.CustodianCode, asset.CustodianName) }
+            ]
+        },
+        {
+            title: 'Financial & Depreciation',
+            icon: 'fa-money-bill-trend-up',
+            fields: [
+                { label: 'Purchase Date', value: formatDateValue(asset.PurchaseDate) },
+                { label: 'Invoice', value: asset.InvoiceNo },
+                { label: 'Gross Book Value', value: formatCurrencyValue(asset.GrossBookValue) },
+                { label: 'Books Method', value: asset.BooksMethodId },
+                { label: 'Books Rate (Annual)', value: textOrDash(asset.BooksRateAnnual) },
+                { label: 'Books Opening', value: formatCurrencyValue(asset.BooksOpeningGrossValue) }
+            ]
+        },
+        {
+            title: 'Usage & Disposal',
+            icon: 'fa-calendar-check',
+            fields: [
+                { label: 'Is Depreciable', value: yesNo(asset.IsDepreciable) },
+                { label: 'Ready To Use', value: formatDateValue(asset.ReadyToUseDate) },
+                { label: 'Put To Use', value: formatDateValue(asset.PutToUseDate) },
+                { label: 'Disposal Date', value: formatDateValue(asset.DisposalDate) },
+                { label: 'Disposal Type Id', value: composeNameWithId(asset.DisposalType, asset.DisposalTypeId) },
+                { label: 'Disposal Proceeds', value: formatCurrencyValue(asset.DisposalProceeds) }
+            ]
+        },
+        {
+            title: 'Books Depreciation',
+            icon: 'fa-book',
+            fields: [
+                { label: 'Method', value: asset.BooksMethodId },
+                { label: 'Useful Life (Months)', value: asset.BooksUsefulLifeMonths },
+                { label: 'Rate Annual', value: textOrDash(asset.BooksRateAnnual) },
+                { label: 'Proration Mode Id', value: asset.BooksProrationModeId },
+                { label: 'Residual Value', value: formatCurrencyValue(asset.BooksResidualValue) },
+                { label: 'Residual %', value: textOrDash(asset.BooksResidualPercent) },
+                { label: 'Opening As Of', value: formatDateValue(asset.BooksOpeningAsOfDate) },
+                { label: 'Opening Gross', value: formatCurrencyValue(asset.BooksOpeningGrossValue) },
+                { label: 'Opening Accum Dep', value: formatCurrencyValue(asset.BooksOpeningAccumDep) },
+                { label: 'Last Dep To', value: formatDateValue(asset.BooksLastDepToDate) },
+                { label: 'Last Closing NV', value: formatCurrencyValue(asset.BooksLastClosingNV) },
+                { label: 'Dep Blocked', value: yesNo(asset.BooksIsDepBlocked) },
+                { label: 'Block Reason', value: asset.BooksBlockReason }
+            ]
+        },
+        {
+            title: 'Tax & Verification',
+            icon: 'fa-shield-halved',
+            fields: [
+                { label: 'Tax Block Id', value: composeNameWithId(composeCodeName(asset.TaxBlockCode, asset.TaxBlockName), asset.TaxBlockId) },
+                { label: 'Tax Capitalized Cost', value: formatCurrencyValue(asset.TaxCapitalizedCost) },
+                { label: 'Exclude Quick Verify', value: yesNo(asset.ExcludeFromQuickVerification) },
+                { label: 'Exclude Comprehensive Verify', value: yesNo(asset.ExcludeFromComprehensiveVerification) },
+                { label: 'Last Verified On', value: formatDateValue(asset.LastVerifiedOn) },
+                { label: 'Last Verification Drive Id', value: '-' },
+                { label: 'Last Verification Line Id', value: '-' },
+                { label: 'Last Verified By Id', value: composeNameWithId(asset.LastVerifiedBy, asset.LastVerifiedById) }
+            ]
+        },
+        {
+            title: 'Description / Notes',
+            icon: 'fa-file-lines',
+            fields: [
+                { label: 'Description', value: asset.AssetDescription },
+                { label: 'Notes', value: asset.Notes }
+            ]
+        },
+        {
+            title: 'Deletion Status',
+            icon: 'fa-trash-can',
+            fields: [
+                { label: 'Deleted', value: yesNo(asset.IsDeleted) },
+                { label: 'Deleted Reason', value: asset.DeletedReason }
+            ]
+        },
+        {
+            title: 'System Audit',
+            icon: 'fa-clock-rotate-left',
+            fields: [
+                { label: 'Created On', value: formatDateTimeValue(asset.CreatedOn) },
+                { label: 'Created By Id', value: composeNameWithId(asset.CreatedBy, asset.CreatedById) },
+                { label: 'Updated On', value: formatDateTimeValue(asset.UpdatedOn) },
+                { label: 'Updated By Id', value: composeNameWithId(asset.UpdatedBy, asset.UpdatedById) }
+            ]
+        },
+        {
+            title: 'Attachments',
+            icon: 'fa-paperclip',
+            full: true,
+            custom: `
+                <div class="detail-table-actions">
+                    <div class="detail-note">Attachments loaded from the database using the existing asset attachment procedure.</div>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="reloadAssetTab()"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+                </div>
+                ${renderAttachments(attachments)}
+            `
+        }
+    ];
+}
+
+function renderSections(asset, parentAsset, attachments) {
+    const container = document.getElementById('assetSections');
+    const sections = buildSections(asset, parentAsset, attachments);
+    container.innerHTML = sections.map((section) => `
+        <section class="detail-section${section.full ? ' full' : ''}">
+            <div class="detail-section-header">
+                <i class="fa-solid ${section.icon}" style="color: var(--primary);"></i>
+                <h3>${escapeHtml(section.title)}</h3>
+            </div>
+            <div class="detail-section-body">
+                ${section.custom || renderFields(section.fields || [])}
+            </div>
+        </section>
+    `).join('');
+}
+
+function renderDataTable(title, icon, columns, rows, emptyMessage, refreshLabel = 'Refresh') {
+    const headers = columns.map((column) => `<th>${escapeHtml(column.label)}</th>`).join('');
+    const body = rows.length
+        ? rows.map((row) => `<tr>${columns.map((column) => `<td>${column.render(row)}</td>`).join('')}</tr>`).join('')
+        : `<tr><td colspan="${columns.length}" class="empty-state" style="padding: 32px;">${escapeHtml(emptyMessage)}</td></tr>`;
+
+    return `
+        <section class="detail-section full">
+            <div class="detail-section-header">
+                <i class="fa-solid ${icon}" style="color: var(--primary);"></i>
+                <h3>${escapeHtml(title)}</h3>
+            </div>
+            <div class="detail-section-body">
+                <div class="detail-table-actions">
+                    <div class="detail-note">Data is loaded from the related database procedure for this asset.</div>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="reloadAssetTab()"><i class="fa-solid fa-rotate-right"></i> ${escapeHtml(refreshLabel)}</button>
+                </div>
+                <div class="detail-table-wrap table-container" style="padding:0; box-shadow:none; border:none; background:transparent;">
+                    <table>
+                        <thead><tr>${headers}</tr></thead>
+                        <tbody>${body}</tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    `;
+}
+
+function renderCurrentTab() {
+    const container = document.getElementById('assetSections');
+    const { activeTab, asset, parentAsset, attachments, cache } = assetPageState;
+    if (!asset) return;
+
+    if (activeTab === 'asset-info') {
+        renderSections(asset, parentAsset, attachments);
+        return;
+    }
+
+    if (activeTab === 'movement-history') {
+        const rows = cache['movement-history'] || [];
+        container.innerHTML = renderDataTable('Movement History', 'fa-truck-fast', [
+            { label: 'Movement On', render: (row) => escapeHtml(formatDateTimeValue(row.MovementOn)) },
+            { label: 'Type', render: (row) => escapeHtml(textOrDash(row.MovementType)) },
+            { label: 'Reason', render: (row) => escapeHtml(textOrDash(row.MovementReason)) },
+            { label: 'From Location', render: (row) => escapeHtml(textOrDash(row.FromLocation)) },
+            { label: 'To Location', render: (row) => escapeHtml(textOrDash(row.ToLocation)) },
+            { label: 'Moved By', render: (row) => escapeHtml(textOrDash(row.MovedBy)) },
+            { label: 'Authorized By', render: (row) => escapeHtml(textOrDash(row.AuthorizedBy)) },
+            { label: 'Reference', render: (row) => escapeHtml(textOrDash(row.RefNo)) },
+            { label: 'Remarks', render: (row) => escapeHtml(textOrDash(row.Remarks)) }
+        ], rows, 'No movement history found for this asset.');
+        return;
+    }
+
+    if (activeTab === 'books-depreciation') {
+        const rows = cache['books-depreciation'] || [];
+        container.innerHTML = renderDataTable('Books Depreciation', 'fa-book', [
+            { label: 'FY', render: (row) => escapeHtml(textOrDash(row.FinancialYear)) },
+            { label: 'Period Start', render: (row) => escapeHtml(formatDateValue(row.PeriodStart)) },
+            { label: 'Period End', render: (row) => escapeHtml(formatDateValue(row.PeriodEnd)) },
+            { label: 'Run On', render: (row) => escapeHtml(formatDateTimeValue(row.RunOn)) },
+            { label: 'Run By', render: (row) => escapeHtml(textOrDash(row.RunBy)) },
+            { label: 'Method', render: (row) => escapeHtml(textOrDash(row.MethodName || row.MethodCode)) },
+            { label: 'Rate', render: (row) => escapeHtml(textOrDash(row.RateAnnual)) },
+            { label: 'Start Date', render: (row) => escapeHtml(formatDateValue(row.StartDateUsed)) },
+            { label: 'End Date', render: (row) => escapeHtml(formatDateValue(row.EndDateUsed)) },
+            { label: 'Days', render: (row) => escapeHtml(textOrDash(row.DaysDepreciated)) },
+            { label: 'Opening NV', render: (row) => escapeHtml(formatCurrencyValue(row.OpeningNetValue)) },
+            { label: 'Expense', render: (row) => escapeHtml(formatCurrencyValue(row.DepreciationExpense)) },
+            { label: 'Closing NV', render: (row) => escapeHtml(formatCurrencyValue(row.ClosingNetValue)) },
+            { label: 'Fully Dep?', render: (row) => escapeHtml(yesNo(row.IsFullyDepAfterRun)) }
+        ], rows, 'No books depreciation entries found for this asset.');
+        return;
+    }
+
+    if (activeTab === 'tax-depreciation') {
+        const rows = cache['tax-depreciation'] || [];
+        container.innerHTML = renderDataTable('Tax Depreciation', 'fa-building-columns', [
+            { label: 'Run Id', render: (row) => escapeHtml(textOrDash(row.RunId)) },
+            { label: 'Financial Year', render: (row) => escapeHtml(textOrDash(row.FinancialYear)) },
+            { label: 'Run On', render: (row) => escapeHtml(formatDateTimeValue(row.RunOn)) },
+            { label: 'Tax Block', render: (row) => escapeHtml(composeCodeName(row.BlockCode, row.BlockName)) },
+            { label: 'Rate Annual', render: (row) => escapeHtml(textOrDash(row.RateAnnual)) },
+            { label: 'Opening WDV', render: (row) => escapeHtml(formatCurrencyValue(row.OpeningWDV)) },
+            { label: 'Total Depreciation', render: (row) => escapeHtml(formatCurrencyValue(row.TotalDepreciation)) },
+            { label: 'Closing WDV', render: (row) => escapeHtml(formatCurrencyValue(row.ClosingWDV)) },
+            { label: 'Run By', render: (row) => escapeHtml(textOrDash(row.RunBy)) }
+        ], rows, 'No tax depreciation entries found for this asset.');
+        return;
+    }
+
+    if (activeTab === 'physical-verification') {
+        const rows = cache['physical-verification'] || [];
+        container.innerHTML = renderDataTable('Physical Verification', 'fa-clipboard-check', [
+            { label: 'LineId', render: (row) => escapeHtml(textOrDash(row.LineId)) },
+            { label: 'Expected Status', render: (row) => escapeHtml(textOrDash(row.ExpectedStatus)) },
+            { label: 'Observed Status', render: (row) => escapeHtml(textOrDash(row.ObservedStatus)) },
+            { label: 'Expected Location', render: (row) => escapeHtml(textOrDash(row.ExpectedLocationName || row.ExpectedLocation || row.LocationName)) },
+            { label: 'Observed Location', render: (row) => escapeHtml(textOrDash(row.ObservedLocationName || row.ObservedLocation)) },
+            { label: 'Condition', render: (row) => escapeHtml(textOrDash(row.ConditionStatus)) },
+            { label: 'Method', render: (row) => escapeHtml(textOrDash(row.VerificationMethod)) },
+            { label: 'Reconciliation', render: (row) => escapeHtml(textOrDash(row.AuditStatus || row.ReviewedStatus)) },
+            { label: 'Note', render: (row) => escapeHtml(textOrDash(row.AuditorNote || row.ReviewerRemarks)) },
+            { label: 'Drive', render: (row) => escapeHtml(textOrDash(row.DriveName || row.DriveId)) },
+            { label: 'Start', render: (row) => escapeHtml(formatDateValue(row.VerificationStartDate)) },
+            { label: 'End', render: (row) => escapeHtml(formatDateValue(row.VerificationEndDate)) },
+            { label: 'Process Owner', render: (row) => escapeHtml(textOrDash(row.ProcessOwner)) },
+            { label: 'Created', render: (row) => escapeHtml(formatDateTimeValue(row.CreatedOn)) },
+            { label: 'Verified', render: (row) => escapeHtml(formatDateTimeValue(row.AuditedOn || row.VerifiedOn)) },
+            { label: 'Updated', render: (row) => escapeHtml(formatDateTimeValue(row.UpdatedOn)) }
+        ], rows, 'No physical verification records found for this asset.');
+    }
+}
+
+function setActiveTab(tabKey) {
+    assetPageState.activeTab = tabKey;
+    document.querySelectorAll('#assetDetailTabs .detail-tab').forEach((button) => {
+        button.classList.toggle('active', button.dataset.tab === tabKey);
+    });
+}
+
+async function loadTabData(tabKey, force = false) {
+    const state = document.getElementById('assetInfoState');
+    const content = document.getElementById('assetInfoContent');
+
+    if (!force && tabKey === 'asset-info') {
+        setActiveTab(tabKey);
+        renderCurrentTab();
+        state.style.display = 'none';
+        content.style.display = 'block';
+        return;
+    }
+
+    if (!force && assetPageState.cache[tabKey]) {
+        setActiveTab(tabKey);
+        renderCurrentTab();
+        state.style.display = 'none';
+        content.style.display = 'block';
+        return;
+    }
+
+    const endpointByTab = {
+        'movement-history': 'movement-history',
+        'books-depreciation': 'books-depreciation',
+        'tax-depreciation': 'tax-depreciation',
+        'physical-verification': 'physical-verification'
+    };
+
+    setActiveTab(tabKey);
+    state.className = 'detail-loading';
+    state.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Loading ${escapeHtml(tabKey.replace(/-/g, ' '))}...`;
+    state.style.display = 'block';
+    content.style.display = 'none';
+
+    try {
+        const endpoint = endpointByTab[tabKey];
+        if (!endpoint) {
+            renderCurrentTab();
+        } else {
+            const res = await AMS_API.get(`api/?module=asset&action=${endpoint}`, { AssetId: assetId, Page: 1, PageSize: 200 });
+            assetPageState.cache[tabKey] = Array.isArray(res?.data) ? res.data : [];
+            renderCurrentTab();
+        }
+        state.style.display = 'none';
+        content.style.display = 'block';
+    } catch (error) {
+        state.className = 'detail-error';
+        state.textContent = error.message || 'Unable to load tab data.';
+    }
+}
+
+async function reloadAssetTab() {
+    const currentTab = assetPageState.activeTab;
+    if (currentTab === 'asset-info') {
+        await loadAssetInfo();
+        return;
+    }
+    delete assetPageState.cache[currentTab];
+    await loadTabData(currentTab, true);
+}
+
+async function loadAssetInfo() {
+    const state = document.getElementById('assetInfoState');
+    const content = document.getElementById('assetInfoContent');
+    state.className = 'detail-loading';
+    state.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Loading asset details...';
+    state.style.display = 'block';
+    content.style.display = 'none';
+
+    if (!assetId) {
+        state.className = 'detail-error';
+        state.textContent = 'Asset ID is missing from the page URL.';
+        return;
+    }
+
+    try {
+        const assetRes = await AMS_API.get('api/?module=asset&action=get', { AssetId: assetId });
+        const asset = assetRes && assetRes.data ? assetRes.data : null;
+        if (!asset) {
+            throw new Error('Asset not found.');
+        }
+
+        const requests = [
+            AMS_API.get('api/?module=asset&action=attachments', { AssetId: assetId })
+        ];
+
+        if (asset.ParentAssetId) {
+            requests.push(AMS_API.get('api/?module=asset&action=get', { AssetId: asset.ParentAssetId }));
+        }
+
+        const results = await Promise.all(requests);
+        assetPageState.asset = asset;
+        assetPageState.attachments = Array.isArray(results[0]?.data) ? results[0].data : [];
+        assetPageState.parentAsset = results[1]?.data || null;
+
+        document.getElementById('assetSubtitle').textContent = `${textOrDash(asset.AssetCode)} - ${textOrDash(asset.AssetName)}`;
+        document.getElementById('assetIdBadge').textContent = `ID: ${textOrDash(asset.AssetId)}`;
+        document.getElementById('editAssetBtn').href = `add-asset.html?id=${encodeURIComponent(asset.AssetId)}`;
+
+        await loadTabData(assetPageState.activeTab, true);
+    } catch (error) {
+        state.className = 'detail-error';
+        state.textContent = error.message || 'Unable to load asset details.';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('#assetDetailTabs .detail-tab').forEach((button) => {
+        button.addEventListener('click', () => {
+            loadTabData(button.dataset.tab);
+        });
+    });
+    loadAssetInfo();
+});
+</script>
+</body>
+</html>
